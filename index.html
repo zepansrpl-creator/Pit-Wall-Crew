@@ -14,7 +14,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" integrity="sha384-TnlRYaR4JYz/lpaGuaiU61PjNberSA4vjLjtF+oRC/IkohkJqnWxw5EmDSOt1vA1" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js" integrity="sha384-1/m+A1jVWbD3yiK3/vtFvm1+LjK1WLpSoDY+Kaxppwn/yP9BVSgdHTNQVOjrzUO5" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=1bc128eb"></script>
+<script src="i18n.js?v=a2c4a700"></script>
 <script src="i18n_core.js?v=f7332401"></script>
 <style>
   :root {
@@ -296,6 +296,10 @@
   .cmp-corner h3 { margin: 0 0 6px; font: 700 20px var(--cond); }
   .cmp-corner svg { width: 100%; height: 210px; display: block; }
   .cmp-corner td { font: 600 13px var(--mono); } .cmp-corner td:first-child { font: 400 13px Inter, sans-serif; color: var(--muted); }
+  .cmp-x2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 14px; }
+  .cmp-x2 > div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .cmp-x2 h3 { margin: 0 0 6px; font: 700 18px var(--cond); } .cmp-x2 ol, .cmp-x2 ul { margin: 4px 0 8px; padding-left: 18px; } .cmp-x2 li { margin: 4px 0; font-size: 13px; }
+  .cmp-x2 table { width: auto; min-width: min(520px, 100%); } .cmp-x2 table td { font-size: 13px; padding: 4px 14px 4px 6px; } #cmp-plan > div + div { margin-top: 10px; } .cmp-x2 tr[data-id] { cursor: pointer; } .cmp-x2 tr[data-id]:hover td { background: var(--line); }
   .cmp-setup { margin-top: 12px; } .cmp-setup h3 { margin: 0 0 6px; font: 700 20px var(--cond); }
   .cmp-setup table { width: auto; min-width: min(560px, 100%); } .cmp-setup td { font: 600 13px var(--mono); padding-right: 22px; } .cmp-setup td:first-child { font: 400 13px Inter, sans-serif; color: var(--muted); }
   .cmp-why { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; }
@@ -396,7 +400,7 @@
     <button data-v="live" class="on">Na żywo</button>
     <button data-v="plan">Grafik i plan</button>
     <button data-v="team">Zespół</button>
-    <button data-v="laps">Okrążenia</button>
+    <button data-v="laps">Analiza</button>
     <button data-v="mem">Pamięć</button>
     <button data-v="help">Pomoc</button>
   </nav>
@@ -747,8 +751,10 @@
         <svg class="cmp-spd" id="cmp-delta" viewBox="0 0 1000 110" preserveAspectRatio="none" role="img" aria-label="Strata czasu każdego okrążenia do najszybszego wzdłuż okrążenia"></svg>
       </div>
       <p class="note">Najedź albo kliknij w dowolne miejsce toru lub wykresu: wartości na każdym okrążeniu i strata do prowadzącego. Kółkiem myszy albo + / − przybliżasz, przeciągając przesuwasz. Kliknij zakręt, żeby zobaczyć szczegóły.</p>
+      <div class="cmp-x2" id="cmp-x2"><div id="cmp-vs"></div><div id="cmp-plan"></div></div>
       <div id="cmp-setup" class="cmp-setup"></div>
     </div>
+    <div class="cmp-x2" id="cmp-rankbox" style="display:none"><div id="cmp-rank"></div></div>
   </section>
   <section>
     <h2>Okrążenia <span class="note" id="laps-n"></span>
@@ -771,7 +777,7 @@
     <h2>Pierwsze kroki</h2>
     <p><a id="guide-link" href="instrukcja.html" target="_blank" rel="noopener"><b>Pełna instrukcja ze zdjęciami ↗</b></a> – co do czego służy w aplikacji i na tej stronie.</p>
     <ol class="steps">
-      <li><b>Program na komputerze.</b> Rozpakuj paczkę Pit Wall Crew, uruchom <b>INSTALL.bat</b>, w aplikacji (zakładka Zespół) wpisz <b>kod i hasło zespołu</b> i wybierz swoje imię. W LMU raz: Ustawienia → Rozgrywka → Enable Plugins = ON.</li>
+      <li><b>Program na komputerze.</b> Zainstaluj Pit Wall Crew instalatorem z Patreona FR Mods, potem w aplikacji (strona Zespół) wpisz <b>kod i hasło zespołu</b> i wybierz swoje imię. W LMU raz: Ustawienia → Rozgrywka → Enable Plugins = ON.</li>
       <li><b>Ta strona.</b> Wejdź kodem i hasłem zespołu – na telefonie zeskanuj kod QR z zakładki Zespół. Strona zapamięta logowanie.</li>
       <li><b>Powiadomienia na telefon</b> – patrz niżej (2 minuty, raz).</li>
       <li><b>W dniu wyścigu</b> każdy ma włączoną aplikację Pit Wall Crew – także gdy nie jedzie (wtedy słyszy inżyniera z auta zespołu).</li>
@@ -793,8 +799,8 @@
     <ol class="steps">
       <li>Zakładka <b>Zespół</b>: dodaj kierowców (<b>+ kierowca</b>, imię) i <b>Zapisz kierowców</b>. Temat powiadomień utworzy się sam.</li>
       <li>Zakładka <b>Grafik i plan</b> → <b>1. Wyścig</b>: data i godzina startu (Twój czas lokalny), długość wyścigu, czas okrążenia (np. 3:58) → <b>Zapisz</b>.</li>
-      <li><b>2. Szybki plan</b>: ile okrążeń w stincie, kierowcy po kolei, podwójne stinty, opony → <b>Rozpisz plan</b>.</li>
-      <li><b>3. Plan stintów</b>: popraw, jeśli trzeba (np. kto jedzie start), i <b>Zapisz plan</b>.</li>
+      <li><b>2. Plan stintów</b> → „Rozpisz plan automatycznie”: ile okrążeń w stincie, kierowcy po kolei, podwójne stinty, opony → <b>Rozpisz plan</b>.</li>
+      <li>Popraw tabelę planu, jeśli trzeba (np. kto jedzie start), i <b>Zapisz plan</b>.</li>
       <li>W wyścigu grafik przelicza się sam z prawdziwego tempa. Gdy numery stintów się rozjadą (np. kara drive-through), w „Strategia” wpisz korektę numeru stintu (+1 albo −1).</li>
     </ol>
   </section>
@@ -1126,7 +1132,7 @@ function render(v) {
            '</td><td>' + ty + '</td></tr>';
     if (r.leader && r.gap_hidden > 0) row += '<tr class="gapn"><td colspan="13">· · ·  ' + (r.gap_hidden === 1 ? 'P2' : 'P2–P' + (r.gap_hidden + 1)) + ' ' + TH('poza widokiem') + '  · · ·</td></tr>';
     return row;
-  }).join('') || '<tr><td colspan="13" class="note">Brak danych o rywalach (tylko w wyścigu, z inżynierem w nowej wersji).</td></tr>');
+  }).join('') || '<tr><td colspan="13" class="note">Brak danych o rywalach – pojawią się w wyścigu, gdy kierowca jedzie z inżynierem Pit Wall Crew.</td></tr>');
 
   mapSide(st, rt);
   mateCmp(st.mate_cmp);
@@ -2584,6 +2590,12 @@ $('b-laps').onclick = loadLaps;
 // punkty hamowania, prędkość po najechaniu, szczegóły zakrętu. Zakręty wykrywane jak w engineer/analysis/corners.py.
 var CMP = { idx: null, trk: '', car: null, sel: ['', '', ''], laps: {}, req: {}, status: {}, shapes: {}, z: 1, cx: 0, cy: 0, hov: -1, corner: -1, L: [], C: [], XY: null, ver: 0, pick: null, ch: 'v' };
 var CMP_COL = ['var(--c1)', 'var(--c2)', 'var(--c3)'], CMP_BIN = 5;
+// nazwa toru do napisów: Assetto Corsa podaje folder toru („ks_brands_hatch indy”) – „Brands Hatch Indy” (29.11.2026)
+function trkPretty(n) {
+  n = String(n || '');
+  if (!/^ks_/i.test(n) && !(n.indexOf('_') >= 0 && n.indexOf(' ') < 0)) return n;
+  return n.replace(/^ks_/i, '').split(/[_ ]+/).filter(Boolean).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+}
 function cmpTrackKey(n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'tor'; }
 function cmpMsg(t) { $('cmp-msg').textContent = TR(t); $('cmp-msg').style.display = ''; }
 function cmpLoad() {
@@ -2645,7 +2657,7 @@ function cmpTracks() {
   var last = function (k) { return Math.max.apply(null, cmpList(k).map(function (x) { return x.m.t || 0; })); };
   trks.sort(function (a, b) { return last(b) - last(a); });
   if (trks.indexOf(CMP.trk) < 0) { CMP.trk = trks[0]; CMP.sel = ['', '', '']; CMP.car = null; }
-  setH($('cmp-trk'), trks.map(function (k) { var x = cmpList(k)[0]; return '<option value="' + esc(k) + '">' + esc(x.m.track || k) + '</option>'; }).join(''));
+  setH($('cmp-trk'), trks.map(function (k) { var x = cmpList(k)[0]; return '<option value="' + esc(k) + '">' + esc(trkPretty(x.m.track || k)) + '</option>'; }).join(''));
   $('cmp-trk').value = CMP.trk;
   cmpCars();
 }
@@ -2699,6 +2711,7 @@ function cmpOptions() {
   CMP.letters = cmpSetupLetters(list);
   cmpSlots();
   cmpPicker();
+  cmpRank();
   cmpFetch();
 }
 function cmpSlotLine(x) {
@@ -2870,7 +2883,9 @@ function cmpGetLap(id) {
 // gry, inna szykana). Bierzemy kształt, na którym leży linia jazdy okrążenia; bez linii – z gry okrążenia (Maciej
 // 23.11.2026: „rozjazd między liniami przejazdu a mapą toru” – AC Monza na kształcie z LMU).
 function cmpPickShape(shapes, line, line2, game) {
-  var ok = [0, 1].filter(function (i) { return shapes[i] && shapes[i].length; });
+  // shapes: [LMU, AC (_ac), iRacing (_ir)] – iRacing ma własny układ (kształt z drogi auta), Maciej 29.11.2026:
+  // „czemu nie mam tu mapy toru” (Summit Point – strona nie czytała kształtu „_ir”)
+  var ok = [0, 1, 2].filter(function (i) { return shapes[i] && shapes[i].length; });
   if (ok.length < 2) return ok.length ? ok[0] : -1;
   var ln = line || line2;
   if (ln && ln.length > 5) {
@@ -2883,9 +2898,10 @@ function cmpPickShape(shapes, line, line2, game) {
       }
       return sum / (n || 1);
     };
-    return fit(shapes[1]) < fit(shapes[0]) ? 1 : 0;
+    return ok.reduce(function (b, i) { return fit(shapes[i]) < fit(shapes[b]) ? i : b; }, ok[0]);
   }
-  return game === 'ac' ? 1 : 0;
+  var want = game === 'ac' ? 1 : game === 'iracing' ? 2 : 0;
+  return ok.indexOf(want) >= 0 ? want : ok[0];
 }
 function cmpGetShape(name, lap) {
   var k = cmpTrackKey(name);
@@ -2899,7 +2915,7 @@ function cmpGetShape(name, lap) {
       return r && r.hd && r.hd.length >= 100 ? r.hd : (r && r.points && r.points.length >= 50 ? r.points : null); })
       .catch(function () { return null; });
   };
-  return Promise.all([one('tracks/' + k), one('tracks/' + k + '_ac')]).then(function (pair) { CMP.shapes[k] = pair; return pick(pair); });
+  return Promise.all([one('tracks/' + k), one('tracks/' + k + '_ac'), one('tracks/' + k + '_ir')]).then(function (pair) { CMP.shapes[k] = pair; return pick(pair); });
 }
 function cmpFetch() {
   var ids = CMP.sel.slice(), trk = CMP.trk;
@@ -3026,8 +3042,8 @@ function cmpBuild(laps, shape) {
     return '<span class="d"><i style="background:' + l.col + '"></i><b>' + esc(l.name) + '</b><span class="num">' + lapTxt(l.d.m.lap_time) + '</span>' +
       '<span class="note">' + (g < 0.0005 ? esc(TR('najszybszy')) : '+' + g.toFixed(3).replace('.', ',')) + '</span>' + cmpSecTxt(l) + '</span>';
   }).join(''));
-  $('cmp-note').textContent = '· ' + (ref.d.m.track || '');
-  cmpDraw(); cmpSpeed(); cmpCornerPanel(); cmpSetup(); cmpCond(); cmpGain(); cmpSlots();
+  $('cmp-note').textContent = '· ' + trkPretty(ref.d.m.track || '');
+  cmpDraw(); cmpSpeed(); cmpCornerPanel(); cmpSetup(); cmpCond(); cmpGain(); cmpVs(); cmpPlan(); cmpRank(); cmpSlots();
   if (CMP.wantCorner >= 0) { var wc = CMP.wantCorner; CMP.wantCorner = -1; if (CMP.C[wc]) cmpPickCorner(wc); }
 }
 // ---- różnice w setupie (setup przy okrążeniu: engineer/analysis/teamlaps.setup_snapshot)
@@ -3144,7 +3160,7 @@ function cmpDraw() {
     h.push('<line class="cmp-secl" x1="' + (q[0] - ey / el * S) + '" y1="' + (q[1] + ex / el * S) + '" x2="' + (q[0] + ey / el * S) + '" y2="' + (q[1] - ex / el * S) +
       '" style="stroke:var(--t-p)" stroke-width="' + 4 * k + '" stroke-dasharray="' + 4 * k + ' ' + 3 * k + '"/>');
   });
-  CMP.C.forEach(function (c) {
+  if (!CMP.bare) CMP.C.forEach(function (c) {     // „Pokaż tylko linię” – bez punktów hamowania i wierzchołków
     c.m.forEach(function (m, j) {
       if (m.bi == null) return;
       var q = CMP.XY[m.bi];
@@ -3164,7 +3180,8 @@ function cmpPan() {
   if (!CMP.XY) return;
   var v = cmpView(), L = CMP.L, big = CMP.z >= 2.2, h = [], mid = CMP.box[1] + CMP.box[3] / 2;
   $('cmp-map').setAttribute('viewBox', v.map(function (x) { return x.toFixed(1); }).join(' '));
-  CMP.C.forEach(function (c, ci) {
+  // Maciej 29.11.2026: „przez opisy na mapie nie widać dokładnie linii przejazdu” – przycisk „Pokaż tylko linię”
+  if (!CMP.bare) CMP.C.forEach(function (c, ci) {
     var p = CMP.XY[c.a], q = cmpPos(p[0], p[1], v);
     if (!cmpIn(q)) return;
     var below = p[1] > mid, tr = below ? 'translate(-50%,14px)' : 'translate(-50%,calc(-100% - 14px))';
@@ -3183,7 +3200,7 @@ function cmpPan() {
       h.push('<div class="cmp-lab cmp-chip" style="color:' + L[j].col + ';left:' + qb[0] + '%;top:' + qb[1] + '%;transform:translate(-50%,' + [-190, 80, 200][j % 3] + '%)">' + unitD(m.brake) + '</div>');
     });
   });
-  (CMP.S || []).forEach(function (i, k) {
+  if (!CMP.bare) (CMP.S || []).forEach(function (i, k) {
     var q = cmpPos(CMP.XY[i][0], CMP.XY[i][1], v);
     if (cmpIn(q)) h.push('<div class="cmp-lab cmp-chip cmp-seclab" data-notr style="color:var(--t-p);left:' + q[0] + '%;top:' + q[1] + '%;transform:translate(12px,-50%)">S' + (k + 1) + ' | S' + (k + 2) + '</div>');
   });
@@ -3195,12 +3212,15 @@ function cmpTools() {
   var h = ['<button type="button" class="second" data-k="all">' + esc(TR('Cały tor')) + '</button>'];
   CMP.C.forEach(function (c, i) { h.push('<button type="button" class="second' + (i === CMP.corner ? ' on' : '') + '" data-k="' + i + '">' + esc(c.name) + '</button>'); });
   if (CMP.XY) h.push('<button type="button" class="second" data-k="in" aria-label="' + esc(TR('Przybliż')) + '">+</button><button type="button" class="second" data-k="out" aria-label="' + esc(TR('Oddal')) + '">−</button>');
+  if (CMP.XY) h.push('<button type="button" class="second' + (CMP.bare ? ' on' : '') + '" data-k="bare" aria-pressed="' + (CMP.bare ? 'true' : 'false') + '">' +
+    esc(TR(CMP.bare ? 'Pokaż opisy' : 'Pokaż tylko linię')) + '</button>');
   setH($('cmp-tools'), h.join(''));
   $('cmp-tools').querySelectorAll('button').forEach(function (b) {
     b.onclick = function () {
       var k = b.dataset.k;
       if (k === 'all') { CMP.z = 1; CMP.corner = -1; cmpCornerPanel(); cmpDraw(); cmpSpeed(); }
       else if (k === 'in' || k === 'out') { CMP.z *= k === 'in' ? 1.5 : 1 / 1.5; cmpDraw(); }
+      else if (k === 'bare') { CMP.bare = !CMP.bare; cmpDraw(); }
       else cmpPickCorner(+k);
     };
   });
@@ -3403,6 +3423,91 @@ function cmpGain() {
   setH(box, h);
   box.querySelectorAll('[data-c]').forEach(function (b2) { b2.onclick = function () { cmpPickCorner(+b2.dataset.c); }; });
 }
+// ---- Analiza (Maciej 29.11.2026, pomysły z filmu o RaceData.AI: B – kto w czym lepszy, C – plan treningu, D – ranking zespołu)
+// notatka do „Pamięci zespołu” – AI inżyniera bierze ją pod uwagę na tym torze
+function cmpNote(txt, btn) {
+  var trk = (CMP.L[0] && CMP.L[0].d.m.track) || '';
+  T('memory').push({ t: now(), when: stamp(), who: $('kto').value || 'zespół', track: trk, car: '', text: String(txt).slice(0, 300) })
+    .then(function () { btn.textContent = TR('Zapisane w pamięci zespołu ✓'); btn.disabled = true; }).catch(function (e) { alert(authErr(e)); });
+}
+// B: w czym każdy kierowca jest lepszy – zakręty, w których jego okrążenie jest najszybsze, i co robią inaczej pozostali
+function cmpVs() {
+  var L = CMP.L, C = CMP.C, box = $('cmp-vs');
+  if (L.length < 2 || !C.length) { setH(box, ''); box.style.display = 'none'; return; }
+  box.style.display = '';
+  var trk = trkPretty(L[0].d.m.track || ''), notes = [];
+  var cols = L.map(function (l, j) {
+    var its = [];
+    C.forEach(function (c) {
+      if (c.best !== j) return;
+      var k = -1, g = Infinity;
+      c.m.forEach(function (m, q) { if (q !== j && m.dt < g) { g = m.dt; k = q; } });
+      if (k >= 0 && g >= 0.02) its.push({ c: c, g: g, k: k, rs: cmpReasons(c.m[k], c.m[j]) });
+    });
+    its.sort(function (a, b) { return b.g - a.g; });
+    var sum = its.reduce(function (a, x) { return a + x.g; }, 0);
+    var tip = its.slice(0, 3).map(function (x) { return x.c.name + (x.rs.length ? ' – ' + L[x.k].name + ': ' + x.rs.join(', ') : ''); });
+    notes[j] = tip.length ? TR('Rada z porównania') + ' (' + trk + ', ' + l.name + ' ' + TR('szybszy') + '): ' + tip.join('; ') + '.' : '';
+    return '<div><b style="color:' + l.col + '">' + esc(l.name) + '</b> ' + (its.length ? esc(TR('lepszy o ' + n2(sum) + ' s')) : '<span class="note">' + esc(TR('nigdzie wyraźnie szybciej')) + '</span>') +
+      (its.length ? '<ul>' + its.slice(0, 5).map(function (x) {
+        return '<li><button type="button" class="second" data-c="' + C.indexOf(x.c) + '">' + esc(x.c.name) + '</button> <span class="num">−' + n2(x.g) + ' s</span>' +
+          (x.rs.length ? ' · <span style="color:' + L[x.k].col + '">' + esc(L[x.k].name) + '</span>: ' + esc(x.rs.join(', ')) : '') + '</li>'; }).join('') + '</ul>' +
+        '<button type="button" class="second" data-note="' + j + '">' + esc(TR('Zapisz radę w pamięci zespołu')) + '</button>' : '') + '</div>';
+  });
+  setH(box, '<h3>' + esc(TR('Kto w czym lepszy')) + '</h3><p class="note">' + esc(TR('Zakręty, w których okrążenie jest najszybsze, i co w nich robią inaczej pozostali. Rada zapisana w pamięci zespołu trafia do AI inżyniera na tym torze.')) + '</p>' +
+    '<div class="cmp-x2" style="margin-top:6px">' + cols.join('') + '</div>');
+  box.querySelectorAll('[data-c]').forEach(function (b2) { b2.onclick = function () { cmpPickCorner(+b2.dataset.c); }; });
+  box.querySelectorAll('[data-note]').forEach(function (b2) { b2.onclick = function () { if (notes[+b2.dataset.note]) cmpNote(notes[+b2.dataset.note], b2); }; });
+}
+// C: plan treningu – trzy zakręty, w których okrążenie traci najwięcej, i co w nich zmienić
+function cmpPlan() {
+  var L = CMP.L, C = CMP.C, box = $('cmp-plan');
+  if (L.length < 2 || !C.length) { setH(box, ''); box.style.display = 'none'; return; }
+  var trk = trkPretty(L[0].d.m.track || ''), notes = [], h = [];
+  L.forEach(function (l, j) {
+    var its = C.map(function (c) { return { c: c, d: c.m[j].dt, rs: c.best === j ? [] : cmpReasons(c.m[j], c.m[c.best]), w: L[c.best].name }; })
+      .filter(function (x) { return x.d >= 0.05; }).sort(function (a, b) { return b.d - a.d; }).slice(0, 3);
+    if (!its.length) return;
+    notes[j] = TR('Plan treningu') + ' (' + trk + ', ' + l.name + '): ' + its.map(function (x, i) {
+      return (i + 1) + ') ' + x.c.name + (x.rs.length ? ' – ' + x.rs.join(', ') : '') + ' (' + n2(x.d) + ' s)'; }).join('; ') + '.';
+    h.push('<div><b style="color:' + l.col + '">' + esc(l.name) + '</b> <span class="note">' + esc(TR('do zyskania ok. ' + n2(its.reduce(function (a, x) { return a + x.d; }, 0)) + ' s')) + '</span><ol>' +
+      its.map(function (x) {
+        return '<li><button type="button" class="second" data-c="' + C.indexOf(x.c) + '">' + esc(x.c.name) + '</button> <span class="num">+' + n2(x.d) + ' s</span> ' +
+          (x.rs.length ? esc(x.rs.join(', ')) + ' <span class="note">(' + esc(TR('tak jak') + ' ' + x.w) + ')</span>' : '') + '</li>'; }).join('') + '</ol>' +
+      '<button type="button" class="second" data-note="' + j + '">' + esc(TR('Zapisz plan w pamięci zespołu')) + '</button></div>');
+  });
+  box.style.display = h.length ? '' : 'none';
+  setH(box, '<h3>' + esc(TR('Plan treningu')) + '</h3><p class="note">' + esc(TR('Na następną jazdę: jeden zakręt naraz, kilka okrążeń, potem wybierz nowe okrążenie i porównaj jeszcze raz.')) + '</p>' + h.join(''));
+  box.querySelectorAll('[data-c]').forEach(function (b2) { b2.onclick = function () { cmpPickCorner(+b2.dataset.c); }; });
+  box.querySelectorAll('[data-note]').forEach(function (b2) { b2.onclick = function () { if (notes[+b2.dataset.note]) cmpNote(notes[+b2.dataset.note], b2); }; });
+}
+// D: ranking zespołu – najlepsze ważne okrążenie każdego kierowcy na tym torze tym autem (z wybranego okresu)
+function cmpRank() {
+  var wrap = $('cmp-rankbox'), box = $('cmp-rank');
+  var all = cmpCarList(CMP.trk), days = CMP.rankDays, since;
+  var inDays = function (d) { since = d ? Date.now() / 1000 - d * 86400 : 0; return all.filter(function (x) { return cmpOk(x.m) && (x.st || x.m.t || 0) >= since; }); };
+  if (days == null) days = [7, 30, 0].filter(function (d) { return inDays(d).length; })[0] || 0;   // na start: najkrótszy okres z okrążeniami
+  var list = inDays(days);
+  var best = cmpBest(list);
+  if (!all.length) { wrap.style.display = 'none'; return; }
+  wrap.style.display = '';
+  var lead = best.length ? best[0].m.lap_time : 0;
+  var sel = '<select id="cmp-rdays" aria-label="' + esc(TR('Okres')) + '">' + [[7, 'ostatnie 7 dni'], [30, 'ostatnie 30 dni'], [0, 'od początku']].map(function (o) {
+    return '<option value="' + o[0] + '"' + (o[0] === days ? ' selected' : '') + '>' + esc(TR(o[1])) + '</option>'; }).join('') + '</select>';
+  var rows = best.map(function (x, i) {
+    var t = x.st || x.m.t || 0, m = x.m;
+    return '<tr data-id="' + esc(x.id) + '"><td class="num" style="color:var(--accent)">' + (i + 1) + '</td><td><b>' + esc(m.driver || x.drv || '?') + '</b></td>' +
+      '<td class="num">' + lapTxt(m.lap_time) + '</td><td class="num">' + (i ? '+' + n2(m.lap_time - lead) : '') + '</td>' +
+      '<td class="note">' + (t ? esc(whenTxt(t * 1000)) : '') + '</td><td class="note">' + (m.temp != null ? esc(unitT(m.temp)) : '') + '</td></tr>';
+  }).join('');
+  setH(box, '<h3>' + esc(TR('Ranking zespołu')) + ' <span class="note">' + esc(trkPretty(((list[0] || {}).m || {}).track || '') + (CMP.car ? ' · ' + CMP.car : '')) + '</span></h3>' +
+    '<div class="lapfilt">' + sel + '<span class="note">' + esc(TR('Najlepsze ważne okrążenie każdego kierowcy. Kliknij wiersz – okrążenie trafi do porównania.')) + '</span></div>' +
+    (rows ? '<div class="scroll"><table><tbody>' + rows + '</tbody></table></div>' : '<p class="note">' + esc(TR('Brak ważnych okrążeń w tym okresie.')) + '</p>'));
+  $('cmp-rdays').onchange = function () { CMP.rankDays = +this.value; cmpRank(); };
+  box.querySelectorAll('tr[data-id]').forEach(function (tr) { tr.onclick = function () {
+    var id = tr.dataset.id; if (CMP.sel.indexOf(id) >= 0) return;
+    var k = CMP.sel[1] ? (CMP.sel[2] ? 1 : 2) : 1; CMP.sel[k] = id; cmpOptions(); }; });
+}
 // ---- szczegóły zakrętu
 function cmpReasons(m, r) {
   var o = [];
@@ -3554,12 +3659,20 @@ function lapFilters() {
   setH(cs, '<option value="">' + esc(TR('wszystkie auta')) + '</option>' + cars.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join(''));
   cs.value = cars.indexOf(cv) >= 0 ? cv : '';
   cs.style.display = cars.length > 1 ? '' : 'none';
-  LAPS.forEach(function (l) { if (l.who && drv.indexOf(l.who) < 0) drv.push(l.who); if (l.stint != null && sts.indexOf(l.stint) < 0) sts.push(l.stint); });
+  // kierowcy i stinty tylko z wybranej sesji i auta (Maciej 29.11.2026: „stint 41” w filtrze – stinty starych sesji testowych
+  // mieszały się z bieżącą); bez wybranej sesji – stinty ostatniej sesji, bo numery stintów różnych sesji nic razem nie znaczą
+  var sv = sel.value || (ss[0] || {}).id, cvv = cs.value;
+  LAPS.forEach(function (l) {
+    if (cvv && carK(l) !== cvv) return;
+    if (l.who && drv.indexOf(l.who) < 0) drv.push(l.who);
+    if (l._s === sv && l.stint != null && sts.indexOf(l.stint) < 0) sts.push(l.stint);
+  });
   var keep = function (id, opts, all) { var v = $(id).value; setH($(id), '<option value="">' + esc(TR(all)) + '</option>' +
     opts.map(function (o) { return '<option value="' + esc(o) + '">' + esc(o) + '</option>'; }).join('')); $(id).value = opts.map(String).indexOf(v) >= 0 ? v : ''; };
   keep('lf-drv', drv, 'wszyscy kierowcy'); keep('lf-st', sts.sort(function (a, b) { return a - b; }).map(function (x) { return TR('stint') + ' ' + x; }), 'wszystkie stinty');
 }
-['lf-sess', 'lf-car', 'lf-drv', 'lf-st', 'lf-clean'].forEach(function (id) { $(id).onchange = drawLaps; });
+['lf-drv', 'lf-st', 'lf-clean'].forEach(function (id) { $(id).onchange = drawLaps; });
+['lf-sess', 'lf-car'].forEach(function (id) { $(id).onchange = function () { lapFilters(); drawLaps(); }; });   // kierowcy i stinty wybranej sesji
 function drawLaps() {
   var cv = $('lf-car').value, dv = $('lf-drv').value, sv = ($('lf-st').value.match(/\d+/) || [''])[0], only = $('lf-clean').checked;
   var ses = $('lf-sess').value;
@@ -3588,7 +3701,7 @@ function drawLaps() {
       head = '<tr class="gapn"><td colspan="13"><b>' + esc(lastCar || TR('auto')) + '</b></td></tr>';
     }
     var sb = sbs[bk(l)] || [null, null, null];
-    var c = lapClean(l), tt = c ? tspan(l.time, pb[bk(l) + '|' + l.who], tb[bk(l)]) : '<span class="note">' + esc(l.time_txt || lapTxt(l.time)) + '</span>';
+    var c = lapClean(l), tt = c ? tspan(l.time, pb[bk(l) + '|' + l.who], tb[bk(l)]) : '<span class="note">' + esc(Number(l.time) > 0 ? lapTxt(Number(l.time)) : (l.time_txt || '—')) + '</span>';   // ten sam zapis co czyste okrążenia (29.11.2026: „0:45.250” obok „0:25,654”)
     var secs = [0, 1, 2].map(function (i) { var x = (l.sec || [])[i]; return '<td class="hide-sm">' + (x ? (c ? tspan(x, null, sb[i], secTxt) : secTxt(x)) : '—') + '</td>'; }).join('');
     var row = '<tr><td>' + esc(l.stint) + '</td><td>' + esc(l.lap) + '</td><td>' + esc(l.who) + '</td><td>' + tt + '</td>' + secs +
       '<td>' + (Number(l.fuel) > 0 ? unitF1(l.fuel) : '—') + '</td><td>' + esc(l.ve) + '</td><td>' + esc(l.wet) + '</td><td>' + (l.track_temp !== '' && l.track_temp != null ? esc(unitT(l.track_temp)) : '—') +
@@ -3724,10 +3837,16 @@ function posChart(laps) {
     var here = {};
     l.cls.forEach(function (c) {
       if (!Array.isArray(c)) return;
-      var pos = Number(c[1]), num = String(c[2] || ''), name = String(c[3] || ''), id = String(c[0]) + '|' + name;
+      // zmiana kierowcy w aucie (Maciej 29.11.2026: „wykres musi uwzględniać wszystkie nazwiska w autach przeciwników”):
+      // LMU i iRacing – to samo miejsce w grze i ten sam numer = to samo auto, nazwiska kolejnych kierowców po „/”.
+      // Assetto Corsa nie ma zmian kierowcy: miejsce po kimś, kto wyszedł z serwera, zajmuje nowy kierowca – osobna linia
+      var pos = Number(c[1]), num = String(c[2] || ''), name = String(c[3] || ''),
+        id = String(c[0]) + '|' + (l.game === 'ac' || !num ? name : num);
       if (!isFinite(pos) || pos < 1 || pos >= 1000) return;
-      var o = cars[id] || (cars[id] = { pts: [], num: num, name: name });
+      var o = cars[id] || (cars[id] = { pts: [], num: num, names: [] });
       o.pts.push([lap, pos]); o.num = num;
+      if (name && o.names.indexOf(name) < 0) o.names.push(name);
+      o.name = o.names.join(' / ');
       if (flagged ? c[4] === 1 : (meId === null && pos === my)) meId = id;
       if (pos > maxP) maxP = pos;
       here[id] = pos;
@@ -3735,7 +3854,9 @@ function posChart(laps) {
     if (lap >= endLap) { endLap = lap; endPos = here; }
   });
   var ids = Object.keys(cars), withCls = ids.length > 1;
-  var row = 16, W = withCls ? 800 : 640, L = 34, R = withCls ? 170 : 10, T = 10, B = 24, Hh = T + B + (maxP - 1) * row;
+  // dłuższe napisy (kilku kierowców w aucie) – szersze miejsce na napisy, żeby się nie ucinały
+  var tagLen = ids.reduce(function (m, id) { return Math.max(m, (cars[id].num + ' ' + cars[id].name).length + 4); }, 0);
+  var row = 16, R = withCls ? Math.max(170, Math.min(360, Math.round(tagLen * 5.6) + 14)) : 10, W = withCls ? 630 + R : 640, L = 34, T = 10, B = 24, Hh = T + B + (maxP - 1) * row;
   var l0 = pts[0].lap, l1 = pts[pts.length - 1].lap;
   var x = function (l) { return L + (l1 > l0 ? (l - l0) / (l1 - l0) : 0.5) * (W - L - R); };
   var y = function (p) { return T + (p - 1) * row; };
@@ -3788,7 +3909,7 @@ function posChart(laps) {
   return '<h3 style="margin:14px 0 4px">' + TH('Pozycja w klasie na każdym okrążeniu') + '</h3><p class="note" style="margin:0 0 6px">' +
     TH('Start P{0} → koniec P{1} · najlepsza P{2} (okr. {3})').replace('{0}', pts[0].pos).replace('{1}', pts[pts.length - 1].pos)
       .replace('{2}', best.pos).replace('{3}', best.lap) + (cls ? ' · ' + TH('{0} aut w klasie').replace('{0}', cls) : '') + '</p>' +
-    '<svg viewBox="0 0 ' + W + ' ' + Hh + '" style="width:100%;max-width:' + (withCls ? 940 : 760) + 'px;height:auto" role="img" aria-label="' + TH('Pozycja w klasie na każdym okrążeniu') + '">' +
+    '<svg viewBox="0 0 ' + W + ' ' + Hh + '" style="width:100%;max-width:' + (withCls ? 940 + (R - 170) : 760) + 'px;height:auto" role="img" aria-label="' + TH('Pozycja w klasie na każdym okrążeniu') + '">' +
     grid + others + lines + dots + tags + axis + '</svg><div class="note">' + leg + '</div>';
 }
 function drawSession() {
