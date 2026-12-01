@@ -250,6 +250,9 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
   <div class="tip"><b>Bez klucza Groq nie działa AI</b>: odpowiedzi na pytania spoza listy komend, lepsze rozpoznawanie mowy
   (Whisper – bez klucza zostaje słabsze rozpoznawanie Google) i tłumaczenie rzadszych komunikatów po angielsku, niemiecku, francusku, hiszpańsku, włosku i duńsku.
   Ostrzeżenia, strategia i komendy działają także bez klucza.</div>
+  <p>Przy pytaniach o przebieg wyścigu („kiedy straciłem P5?”, „jak poszedł pierwszy stint?”) AI dostaje też pozycję po
+  każdym okrążeniu, kontakty, limity, pitstopy i tempo stintów, a przy pytaniach o rywala („czy Kowalski zwalnia na
+  starych oponach?”, „kiedy zjeżdżał ten przede mną?”) – jego stinty, ostatnie okrążenia, postoje i odstęp.</p>
   <ol>
     <li>Wejdź na <a href="https://console.groq.com">console.groq.com</a> i zaloguj się – najprościej kontem Google. Konto jest darmowe.</li>
     <li>Z lewej <b>API Keys → Create API Key</b>, wpisz nazwę (np. <code>PWC</code>) → <b>Submit</b>.</li>
@@ -260,6 +263,15 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
     <li>Gotowe, gdy na stronie <b>Inżynier</b> jest zielone <b>AI: Groq</b>.</li>
   </ol>
   <p>Klucza nikomu nie wysyłaj na czacie – wklej go sam.</p>
+  <h3>Klucz Google (Gemini) – opcjonalny, zapasowy</h3>
+  <p>Darmowy klucz z <a href="https://aistudio.google.com">aistudio.google.com</a> (<b>Get API key → Create API key</b>,
+  zaczyna się od <code>AIza</code>) wklej w <b>Zaawansowane → Klucz Google (Gemini)</b> → <b>Sprawdź</b>. To zapas: gdy Groq ma limit
+  albo nie odpowiada, odpowiada Gemini. Pytania wymagające dużo danych idą najpierw do Gemini: przebieg wyścigu („kiedy
+  straciłem P5?”), prognoza do mety („czy dogonię Kowalskiego przed metą?”, „na którym miejscu skończę?”), „co jeśli”
+  („co jeśli zjadę teraz?”, „bez zmiany opon?”) i pytania o raport z jazdy (cały raport); pytania o przepisy i prawdziwe
+  wyścigi („ile trwa minimalny postój w WEC?”) – z wyszukiwaniem Google. Prognozę i warianty postoju liczy program
+  (tempo, postoje rywali, strata na postoju), AI je tłumaczy. Na darmowym planie Google może używać zapytań do
+  ulepszania usług – wysyłamy tylko dane z gry i pytanie.</p>
 </section>
 
 <section id="obs">
