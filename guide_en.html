@@ -102,7 +102,7 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
   <ol class="legend">
     <li><b>Status</b>: whether the engineer runs, sees the game (“You're driving” or “watching” when a teammate drives), team and AI connection. Green = OK.</li>
     <li><b>Open the Pit Wall</b> – the team page in your browser, already logged in to the app's team (no password to type).</li>
-    <li><b>Test without game</b> – a simulated race. Check the voice, microphone and Pit Wall without starting LMU.</li>
+    <li><b>Start game ▾</b> – Le Mans Ultimate or Assetto Corsa via Steam, iRacing via its app; the engineer starts right away. In the same menu, <b>Test without game</b> – a simulated race: check the voice, microphone and Pit Wall without starting LMU.</li>
     <li><b>Start / Stop</b> the engineer.</li>
     <li><b>Patreon</b> – log in to get updates. After logging in only “Log out of Patreon” stays.</li>
     <li><b>Key numbers</b>: position, lap, laps to the pit stop, energy or fuel, lap times, time to the finish.</li>
@@ -356,8 +356,8 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
     <li><b>Driver availability</b>: click an hour – available → if needed → unavailable (hours in your time zone; everyone can mark their own). The automatic plan skips unavailable drivers, and in the table a driver in an unavailable hour gets a red frame.</li>
     <li><b>2. Stint plan → Generate plan automatically</b>: laps per stint, driver order, tyre wear
       (in <b>Measurements</b> pick the track and car and the driver – <b>Load</b> fills in the tyre wear and whole-stop times measured in your sessions), stop times, <b>Tyres used at the start (%)</b> – when you start on the qualifying set → <b>Generate plan</b>.
-      The program spreads the tyres so they wear as evenly as possible.</li>
-    <li>Adjust the table if needed: driver from the list, laps, <b>Left / Right</b> = change the tyres on that side → <b>Save plan</b>.
+      The program spreads the tyres so they wear as evenly as possible. When the front (or rear) wears much faster, it can change only the front or only the rear – just when that works out better than changing by side (you can turn this off with <b>Allow changing only the front or only the rear</b>).</li>
+    <li>Adjust the table if needed: driver from the list, laps, <b>Tyres</b> = which tyres to change at the stop: left, right, front, rear or all four → <b>Save plan</b>.
       The counter shows whether you stay within the tyre allocation.</li>
   </ol>
   <p>During the race the schedule recalculates itself from the real pace. The engineer pits and changes tyres according to the plan
@@ -385,7 +385,7 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
   <h3>Rehearsal before the race (15 minutes)</h3>
   <ol>
     <li>Everyone starts Pit Wall Crew – green <b>Team</b> and <b>AI: Groq</b>.</li>
-    <li>One driver clicks <b>Test without game</b>. The others open the Pit Wall – data should be “live”.</li>
+    <li>One driver clicks <b>Start game ▾ → Test without game</b>. The others open the Pit Wall – data should be “live”.</li>
     <li>The driver asks by voice “how much fuel?” – everyone hears the answer.</li>
     <li>Send “To driver” from the wall – the engineer reads the message out.</li>
   </ol>

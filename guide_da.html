@@ -102,7 +102,7 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
   <ol class="legend">
     <li><b>Status</b>: om ingeniøren kører, om den ser spillet (»Du kører« eller »du ser på«, når en holdkammerat kører), forbindelse til hold og AI. Grøn = OK.</li>
     <li><b>Åbn Pit Wall</b> – holdets side i browseren, allerede forbundet til appens hold (uden at skrive adgangskode).</li>
-    <li><b>Test uden spil</b> – et simuleret løb. Tjek stemme, mikrofon og Pit Wall uden at starte LMU.</li>
+    <li><b>Start spil ▾</b> – Le Mans Ultimate eller Assetto Corsa via Steam, iRacing via sin app; ingeniøren starter med det samme. I samme menu: <b>Test uden spil</b> – et simuleret løb: tjek stemme, mikrofon og Pit Wall uden at starte LMU.</li>
     <li><b>Start / Stop</b> ingeniøren.</li>
     <li><b>Patreon</b> – log ind for at få opdateringer. Efter login er kun »Log ud af Patreon« tilbage.</li>
     <li><b>Nøgletal</b>: placering, omgang, omgange til pitstop, energi eller brændstof, omgangstider, tid til slut.</li>
@@ -356,8 +356,8 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
     <li><b>Kørernes tilgængelighed</b>: klik på en time – tilgængelig → i nødstilfælde → ikke tilgængelig (timer i din tidszone; alle kan markere deres egne). Den automatiske plan springer utilgængelige kørere over, og i tabellen får en kører i en utilgængelig time en rød ramme.</li>
     <li><b>2. Stint-plan → Generér planen automatisk</b>: omgange pr. stint, kørerrækkefølge, dækslid
       (under <b>Målinger</b> vælg bane, bil og kører – <b>Indlæs</b> udfylder dækslid og tider for hele pitstop målt i dine sessioner), pitstoptider, <b>Dæk brugt ved start (%)</b> – når du starter på kvalifikationssættet → <b>Generér plan</b>.
-      Programmet fordeler dækkene, så de slides så jævnt som muligt.</li>
-    <li>Ret tabellen om nødvendigt: kører fra listen, omgange, <b>Venstre / Højre</b> = skift dækkene i den side → <b>Gem plan</b>.
+      Programmet fordeler dækkene, så de slides så jævnt som muligt. Når fordækkene (eller bagdækkene) slides meget hurtigere, kan det kun skifte for eller kun bag – kun når det er bedre end at skifte efter side (slås fra med <b>Tillad kun at skifte for eller kun bag</b>).</li>
+    <li>Ret tabellen om nødvendigt: kører fra listen, omgange, <b>Dæk</b> = hvilke dæk der skiftes ved stoppet: venstre, højre, for, bag eller alle fire → <b>Gem plan</b>.
       Tælleren viser, om du holder dig inden for dæktildelingen.</li>
   </ol>
   <p>Under løbet genberegnes rækkefølgen selv ud fra det faktiske tempo. Ingeniøren går i pit og skifter dæk efter planen
@@ -385,7 +385,7 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
   <h3>Generalprøve før løbet (15 minutter)</h3>
   <ol>
     <li>Alle starter Pit Wall Crew – <b>Hold</b> og <b>AI: Groq</b> i grønt.</li>
-    <li>Én kører klikker <b>Test uden spil</b>. De andre åbner Pit Wall – data skal være »live«.</li>
+    <li>Én kører klikker <b>Start spil ▾ → Test uden spil</b>. De andre åbner Pit Wall – data skal være »live«.</li>
     <li>Køreren spørger med stemmen »hvor meget brændstof?« – alle hører svaret.</li>
     <li>Send »Til køreren« fra muren – ingeniøren læser beskeden op.</li>
   </ol>

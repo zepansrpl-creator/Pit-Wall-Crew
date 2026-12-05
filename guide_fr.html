@@ -102,7 +102,7 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
   <ol class="legend">
     <li><b>État</b> : l'ingénieur tourne-t-il, voit-il le jeu (« Tu roules » ou spectateur quand un coéquipier conduit), connexion équipe et IA. Vert = OK.</li>
     <li><b>Ouvrir le Pit Wall</b> – la page de l'équipe dans le navigateur, déjà connectée à l'équipe de l'appli (sans saisir de mot de passe).</li>
-    <li><b>Test sans jeu</b> – une course simulée. Vérifie la voix, le micro et le Pit Wall sans lancer LMU.</li>
+    <li><b>Lancer le jeu ▾</b> – Le Mans Ultimate ou Assetto Corsa via Steam, iRacing via son application ; l'ingénieur démarre aussitôt. Dans le même menu, <b>Test sans jeu</b> – une course simulée : vérifie la voix, le micro et le Pit Wall sans lancer LMU.</li>
     <li><b>Démarrer / Arrêter</b> l'ingénieur.</li>
     <li><b>Patreon</b> – connecte-toi pour recevoir les mises à jour. Ensuite il ne reste que « Se déconnecter de Patreon ».</li>
     <li><b>Chiffres clés</b> : position, tour, tours avant l'arrêt, énergie ou carburant, chronos, temps jusqu'à l'arrivée.</li>
@@ -354,8 +354,8 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
     <li><b>Disponibilité des pilotes</b> : clique sur une heure – disponible → si besoin → indisponible (heures dans ton fuseau horaire ; chacun peut marquer les siennes). Le plan automatique évite les pilotes indisponibles, et dans le tableau un pilote sur une heure indisponible a un cadre rouge.</li>
     <li><b>2. Plan des relais → Générer le plan automatiquement</b> : tours par relais, ordre des pilotes, usure des pneus
       (dans <b>Mesures</b>, choisis le circuit et la voiture et le pilote – <b>Charger</b> remplit l'usure et les temps d'arrêt complet mesurés pendant vos sessions), temps d'arrêt, <b>Pneus usés au départ (%)</b> – si vous partez sur le train des qualifications → <b>Générer le plan</b>.
-      Le programme répartit les pneus pour qu'ils s'usent le plus régulièrement possible.</li>
-    <li>Ajuste le tableau si besoin : pilote dans la liste, tours, <b>Gauche / Droite</b> = changer les pneus de ce côté → <b>Enregistrer le plan</b>.
+      Le programme répartit les pneus pour qu'ils s'usent le plus régulièrement possible. Quand l'avant (ou l'arrière) s'use beaucoup plus vite, il peut changer seulement l'avant ou l'arrière – uniquement si c'est mieux que de changer par côté (désactivable avec <b>Autoriser le changement de l'avant seul ou de l'arrière seul</b>).</li>
+    <li>Ajuste le tableau si besoin : pilote dans la liste, tours, <b>Pneus</b> = quels pneus changer à l'arrêt : gauche, droite, avant, arrière ou les quatre → <b>Enregistrer le plan</b>.
       Le compteur indique si vous restez dans l'allocation de pneus.</li>
   </ol>
   <p>Pendant la course, le planning se recalcule d'après le rythme réel. L'ingénieur te fait rentrer et change les pneus selon le plan
@@ -383,7 +383,7 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
   <h3>Répétition avant la course (15 minutes)</h3>
   <ol>
     <li>Tout le monde lance Pit Wall Crew – <b>Équipe</b> et <b>IA : Groq</b> en vert.</li>
-    <li>Un pilote clique sur <b>Test sans jeu</b>. Les autres ouvrent le Pit Wall – les données doivent être « en direct ».</li>
+    <li>Un pilote clique sur <b>Lancer le jeu ▾ → Test sans jeu</b>. Les autres ouvrent le Pit Wall – les données doivent être « en direct ».</li>
     <li>Le pilote demande à la voix « combien de carburant ? » – tout le monde entend la réponse.</li>
     <li>Envoie « Au pilote » depuis le mur – l'ingénieur lit le message.</li>
   </ol>

@@ -102,7 +102,7 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
   <ol class="legend">
     <li><b>Stato</b>: se l'ingegnere funziona, se vede il gioco («Stai guidando» o «osservi» quando guida un compagno), collegamento con squadra e IA. Verde = OK.</li>
     <li><b>Apri il Pit Wall</b> – la pagina della squadra nel browser, già collegata alla squadra dell'app (senza digitare la password).</li>
-    <li><b>Prova senza gioco</b> – una gara simulata. Controlla voce, microfono e Pit Wall senza avviare LMU.</li>
+    <li><b>Avvia gioco ▾</b> – Le Mans Ultimate o Assetto Corsa tramite Steam, iRacing tramite la sua app; l'ingegnere parte subito. Nello stesso menu, <b>Prova senza gioco</b> – una gara simulata: verifica voce, microfono e Pit Wall senza avviare LMU.</li>
     <li><b>Avvia / Ferma</b> l'ingegnere.</li>
     <li><b>Patreon</b> – accedi per ricevere gli aggiornamenti. Dopo l'accesso resta solo «Esci da Patreon».</li>
     <li><b>Numeri chiave</b>: posizione, giro, giri alla sosta, energia o carburante, tempi sul giro, tempo alla fine.</li>
@@ -356,8 +356,8 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
     <li><b>Disponibilità dei piloti</b>: clicca un'ora – disponibile → se serve → non disponibile (orari nel tuo fuso; ognuno può segnare le proprie). Il piano automatico salta i piloti non disponibili, e nella tabella un pilota in un'ora non disponibile ha un bordo rosso.</li>
     <li><b>2. Piano degli stint → Genera il piano automaticamente</b>: giri per stint, ordine dei piloti, usura delle gomme
       (in <b>Misure</b> scegli circuito, macchina e pilota – <b>Carica</b> compila l'usura delle gomme e i tempi delle soste complete misurati nelle tue sessioni), tempi di sosta, <b>Gomme usate alla partenza (%)</b> – quando parti con il treno della qualifica → <b>Genera piano</b>.
-      Il programma distribuisce le gomme perché si consumino il più uniformemente possibile.</li>
-    <li>Sistema la tabella se serve: pilota dall'elenco, giri, <b>Sinistre / Destre</b> = cambia le gomme di quel lato → <b>Salva piano</b>.
+      Il programma distribuisce le gomme perché si consumino il più uniformemente possibile. Quando le anteriori (o le posteriori) si consumano molto più in fretta, può cambiare solo le anteriori o solo le posteriori – solo se conviene più del cambio per lato (si disattiva con <b>Consenti di cambiare solo le anteriori o solo le posteriori</b>).</li>
+    <li>Sistema la tabella se serve: pilota dall'elenco, giri, <b>Gomme</b> = quali gomme cambiare al pit stop: sinistre, destre, anteriori, posteriori o tutte e quattro → <b>Salva piano</b>.
       Il contatore mostra se resti nell'assegnazione delle gomme.</li>
   </ol>
   <p>Durante la gara i turni si ricalcolano da soli in base al passo reale. L'ingegnere si ferma e cambia le gomme secondo il piano
@@ -385,7 +385,7 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
   <h3>Prova prima della gara (15 minuti)</h3>
   <ol>
     <li>Tutti avviano Pit Wall Crew – <b>Squadra</b> e <b>IA: Groq</b> in verde.</li>
-    <li>Un pilota clicca <b>Prova senza gioco</b>. Gli altri aprono il Pit Wall – i dati devono essere «dal vivo».</li>
+    <li>Un pilota clicca <b>Avvia gioco ▾ → Prova senza gioco</b>. Gli altri aprono il Pit Wall – i dati devono essere «dal vivo».</li>
     <li>Il pilota chiede a voce «quanto carburante?» – tutti sentono la risposta.</li>
     <li>Manda «Al pilota» dal muro – l'ingegnere legge il messaggio.</li>
   </ol>

@@ -102,7 +102,7 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
   <ol class="legend">
     <li><b>Status</b>: ob der Ingenieur läuft, das Spiel sieht („Du fährst“ oder Zuschauer, wenn ein Teamkollege fährt), Team- und KI-Verbindung. Grün = OK.</li>
     <li><b>Pit Wall öffnen</b> – die Teamseite im Browser, gleich beim Team der App angemeldet (ohne Passworteingabe).</li>
-    <li><b>Test ohne Spiel</b> – ein simuliertes Rennen. Prüfe Stimme, Mikrofon und Pit Wall, ohne LMU zu starten.</li>
+    <li><b>Spiel starten ▾</b> – Le Mans Ultimate oder Assetto Corsa über Steam, iRacing über seine App; der Ingenieur startet sofort. Im selben Menü: <b>Test ohne Spiel</b> – ein simuliertes Rennen: Stimme, Mikrofon und Pit Wall prüfen, ohne LMU zu starten.</li>
     <li><b>Starten / Stopp</b> des Ingenieurs.</li>
     <li><b>Patreon</b> – melde dich an, um Updates zu bekommen. Danach bleibt nur „Von Patreon abmelden“.</li>
     <li><b>Wichtigste Zahlen</b>: Position, Runde, Runden bis zum Stopp, Energie oder Kraftstoff, Rundenzeiten, Zeit bis ins Ziel.</li>
@@ -354,8 +354,8 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
     <li><b>Verfügbarkeit der Fahrer</b>: auf eine Stunde klicken – verfügbar → notfalls → nicht verfügbar (Stunden in deiner Zeitzone; jeder kann seine eigenen markieren). Der automatische Plan lässt nicht verfügbare Fahrer aus, und in der Tabelle hat ein Fahrer in einer nicht verfügbaren Stunde einen roten Rahmen.</li>
     <li><b>2. Stintplan → Plan automatisch erstellen</b>: Runden pro Stint, Fahrerreihenfolge, Reifenverschleiß
       (unter <b>Messungen</b> Strecke und Auto sowie Fahrer wählen – <b>Laden</b> trägt den in euren Sessions gemessenen Verschleiß und die Zeiten des ganzen Stopps ein), Stoppzeiten, <b>Reifen beim Start abgenutzt (%)</b> – wenn ihr auf dem Qualifying-Satz startet → <b>Plan erstellen</b>.
-      Das Programm verteilt die Reifen so, dass sie möglichst gleichmäßig verschleißen.</li>
-    <li>Tabelle bei Bedarf anpassen: Fahrer aus der Liste, Runden, <b>Links / Rechts</b> = Reifen auf dieser Seite wechseln → <b>Plan speichern</b>.
+      Das Programm verteilt die Reifen so, dass sie möglichst gleichmäßig verschleißen. Wenn vorne (oder hinten) viel schneller verschleißt, kann es nur vorne oder nur hinten wechseln – nur dann, wenn das besser ist als der Wechsel nach Seiten (abschaltbar mit <b>Nur vorne oder nur hinten wechseln erlauben</b>).</li>
+    <li>Tabelle bei Bedarf anpassen: Fahrer aus der Liste, Runden, <b>Reifen</b> = welche Reifen beim Stopp gewechselt werden: links, rechts, vorne, hinten oder alle vier → <b>Plan speichern</b>.
       Der Zähler zeigt, ob ihr im Reifenkontingent bleibt.</li>
   </ol>
   <p>Während des Rennens rechnet sich der Zeitplan nach dem echten Tempo neu. Der Ingenieur holt dich an die Box und wechselt Reifen nach Plan
@@ -383,7 +383,7 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
   <h3>Probe vor dem Rennen (15 Minuten)</h3>
   <ol>
     <li>Alle starten Pit Wall Crew – grünes <b>Team</b> und <b>KI: Groq</b>.</li>
-    <li>Ein Fahrer klickt <b>Test ohne Spiel</b>. Die anderen öffnen die Pit Wall – die Daten sollten „live“ sein.</li>
+    <li>Ein Fahrer klickt <b>Spiel starten ▾ → Test ohne Spiel</b>. Die anderen öffnen die Pit Wall – die Daten sollten „live“ sein.</li>
     <li>Der Fahrer fragt per Stimme „wie viel Sprit?“ – alle hören die Antwort.</li>
     <li>„An den Fahrer“ von der Pit Wall senden – der Ingenieur liest die Nachricht vor.</li>
   </ol>

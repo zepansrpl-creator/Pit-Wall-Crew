@@ -101,7 +101,7 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
   <ol class="legend">
     <li><b>Stan</b>: czy inżynier działa, czy widzi grę („Jedziesz” albo „podgląd” – gdy jedzie kolega), połączenie z zespołem i AI. Zielone = w porządku.</li>
     <li><b>Otwórz pit wall</b> – strona zespołu w przeglądarce, od razu zalogowana do zespołu programu (bez wpisywania hasła).</li>
-    <li><b>Test bez gry</b> – symulowany wyścig. Sprawdzisz głos, mikrofon i pit wall bez uruchamiania LMU.</li>
+    <li><b>Uruchom grę ▾</b> – Le Mans Ultimate albo Assetto Corsa przez Steam, iRacing przez jego aplikację; inżynier włącza się od razu. W tym samym menu <b>Test bez gry</b> – symulowany wyścig: sprawdzisz głos, mikrofon i pit wall bez uruchamiania LMU.</li>
     <li><b>Uruchom / Zatrzymaj</b> inżyniera.</li>
     <li><b>Patreon</b> – zaloguj się, żeby dostawać aktualizacje. Po zalogowaniu zostaje tylko „Wyloguj z Patreona”.</li>
     <li><b>Najważniejsze liczby</b>: pozycja, okrążenie, za ile zjazd, energia albo paliwo, czasy, czas do mety.</li>
@@ -376,8 +376,8 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
     <li><b>Dostępność kierowców</b>: kliknij godzinę – dostępny → awaryjnie → niedostępny (godziny w Twojej strefie czasowej; każdy może zaznaczyć swoje). Automatyczny plan omija niedostępnych, a w tabeli kierowca w niedostępnej godzinie ma czerwoną ramkę.</li>
     <li><b>2. Plan stintów → Rozpisz plan automatycznie</b>: okrążenia w stincie, kolejność kierowców, zużycie opon
       (w polu <b>Pomiary</b> wybierz tor i auto oraz kierowcę – <b>Wczytaj</b> wpisze zużycie opon i czasy całego postoju zmierzone w Waszych sesjach), czasy postoju, <b>Opony na start zużyte (%)</b> – gdy startujecie na komplecie z kwalifikacji → <b>Rozpisz plan</b>.
-      Program rozdzieli opony tak, żeby zużywały się jak najrówniej.</li>
-    <li>W tabeli popraw, co trzeba: kierowca z listy, okrążenia, <b>Lewe / Prawe</b> = zmiana opon po tej stronie → <b>Zapisz plan</b>.
+      Program rozdzieli opony tak, żeby zużywały się jak najrówniej. Gdy przód (albo tył) zużywa się dużo szybciej, może zmienić sam przód albo sam tył – tylko wtedy, gdy wyjdzie to lepiej niż zmiana stronami (można to wyłączyć w <b>Pozwól zmieniać sam przód albo sam tył</b>).</li>
+    <li>W tabeli popraw, co trzeba: kierowca z listy, okrążenia, <b>Opony</b> = które opony zmienić na pitstopie: lewe, prawe, przód, tył albo wszystkie cztery → <b>Zapisz plan</b>.
       Licznik pokaże, czy mieścicie się w oponach.</li>
   </ol>
   <p>W wyścigu grafik przelicza się sam z prawdziwego tempa. Inżynier zjeżdża i zmienia opony według planu
@@ -405,7 +405,7 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
   <h3>Próba przed wyścigiem (15 minut)</h3>
   <ol>
     <li>Wszyscy uruchamiają Pit Wall Crew – zielone <b>Zespół</b> i <b>AI: Groq</b>.</li>
-    <li>Jeden kierowca klika <b>Test bez gry</b>. Pozostali otwierają pit wall – dane powinny być „na żywo”.</li>
+    <li>Jeden kierowca klika <b>Uruchom grę ▾ → Test bez gry</b>. Pozostali otwierają pit wall – dane powinny być „na żywo”.</li>
     <li>Kierowca pyta głosem „ile paliwa?” – odpowiedź słychać u wszystkich.</li>
     <li>Ze pit walla wyślijcie „Do kierowcy” – inżynier przeczyta wiadomość.</li>
   </ol>

@@ -102,7 +102,7 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
   <ol class="legend">
     <li><b>Estado</b>: si el ingeniero funciona, si ve el juego («Conduces» o «observas» cuando conduce un compañero), conexión con el equipo y la IA. Verde = OK.</li>
     <li><b>Abrir el Pit Wall</b> – la página del equipo en el navegador, ya conectada al equipo de la app (sin escribir contraseña).</li>
-    <li><b>Prueba sin juego</b> – una carrera simulada. Comprueba la voz, el micrófono y el Pit Wall sin iniciar LMU.</li>
+    <li><b>Iniciar juego ▾</b> – Le Mans Ultimate o Assetto Corsa a través de Steam, iRacing a través de su aplicación; el ingeniero arranca enseguida. En el mismo menú, <b>Prueba sin juego</b> – una carrera simulada: comprueba la voz, el micrófono y el Pit Wall sin iniciar LMU.</li>
     <li><b>Iniciar / Detener</b> el ingeniero.</li>
     <li><b>Patreon</b> – inicia sesión para recibir actualizaciones. Tras iniciar sesión solo queda «Cerrar sesión de Patreon».</li>
     <li><b>Cifras clave</b>: posición, vuelta, vueltas hasta la parada, energía o combustible, tiempos de vuelta, tiempo hasta el final.</li>
@@ -356,8 +356,8 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
     <li><b>Disponibilidad de pilotos</b>: haz clic en una hora – disponible → si hace falta → no disponible (horas en tu zona horaria; cada uno puede marcar las suyas). El plan automático evita a los pilotos no disponibles, y en la tabla un piloto en una hora no disponible tiene un marco rojo.</li>
     <li><b>2. Plan de stints → Generar plan automáticamente</b>: vueltas por stint, orden de pilotos, desgaste de neumáticos
       (en <b>Mediciones</b> elige el circuito, el coche y el piloto – <b>Cargar</b> rellena el desgaste de neumáticos y los tiempos de parada completa medidos en tus sesiones), tiempos de parada, <b>Neumáticos usados en la salida (%)</b> – cuando sales con el juego de la clasificación → <b>Generar plan</b>.
-      El programa reparte los neumáticos para que se gasten lo más igual posible.</li>
-    <li>Ajusta la tabla si hace falta: piloto de la lista, vueltas, <b>Izquierda / Derecha</b> = cambiar los neumáticos de ese lado → <b>Guardar plan</b>.
+      El programa reparte los neumáticos para que se gasten lo más igual posible. Cuando los delanteros (o traseros) se gastan mucho más rápido, puede cambiar solo los delanteros o solo los traseros, únicamente si sale mejor que cambiar por lados (se desactiva en <b>Permitir cambiar solo los delanteros o solo los traseros</b>).</li>
+    <li>Ajusta la tabla si hace falta: piloto de la lista, vueltas, <b>Neumáticos</b> = qué neumáticos cambiar en la parada: izquierdos, derechos, delanteros, traseros o los cuatro → <b>Guardar plan</b>.
       El contador muestra si te mantienes dentro de la asignación de neumáticos.</li>
   </ol>
   <p>Durante la carrera los turnos se recalculan solos según el ritmo real. El ingeniero para y cambia neumáticos según el plan
@@ -385,7 +385,7 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
   <h3>Ensayo antes de la carrera (15 minutos)</h3>
   <ol>
     <li>Todos inician Pit Wall Crew – <b>Equipo</b> e <b>IA: Groq</b> en verde.</li>
-    <li>Un piloto hace clic en <b>Prueba sin juego</b>. Los demás abren el Pit Wall – los datos deben estar «en directo».</li>
+    <li>Un piloto hace clic en <b>Iniciar juego ▾ → Prueba sin juego</b>. Los demás abren el Pit Wall – los datos deben estar «en directo».</li>
     <li>El piloto pregunta por voz «¿cuánto combustible?» – todos oyen la respuesta.</li>
     <li>Envía «Al piloto» desde el muro – el ingeniero lee el mensaje.</li>
   </ol>
