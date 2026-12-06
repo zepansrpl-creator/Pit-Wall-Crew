@@ -4102,7 +4102,7 @@ var MAP_COLORS = ['#f5b83d', '#5fb3ff', '#b99cff', '#3ddc84', '#ff8a3d', '#ff6fb
 function mapData(live) {
   var m = live && live.state && live.state.map;
   if (!m || !m.key || !m.cars) { $('map-box').style.display = 'none'; return; }
-  if (MAP.live !== m) { mapNewSample(m); MAP.live = m; MAP.recv = now(); }
+  if (MAP.live !== m) { mapNewSample(m, live._t); MAP.live = m; MAP.recv = now(); }
   if (m.key !== MAP.key) {
     MAP.key = m.key; MAP.pts = null;
     var src = TRYB === 'widz' ? ((S.obs && S.obs.tracks) || {})[m.key] : null;
@@ -4162,41 +4162,87 @@ function mapAt(f) {
   var n = MAP.pts.length, x = ((f % 1) + 1) % 1 * n, i = Math.floor(x) % n, j = (i + 1) % n, t = x - Math.floor(x);
   return [MAP.pts[i][0] + (MAP.pts[j][0] - MAP.pts[i][0]) * t, MAP.pts[i][1] + (MAP.pts[j][1] - MAP.pts[i][1]) * t];
 }
-// płynny ruch aut: prędkość z kolejnych odczytów (albo z czasu okrążenia), a nowy odczyt nie przeskakuje –
-// różnica między tym, gdzie auto było narysowane, a nowym położeniem znika w ciągu ok. 1,5 s
-var MAPCAR = {};
+// Płynny ruch aut (Maciej 06.12.2026: „bez sensu przyspieszają i zwalniają”): auta jadą przez prawdziwe położenia
+// z odczytów, z kilkusekundowym opóźnieniem – między dwoma odczytami równo (średnia prędkość na tym odcinku), bez
+// zgadywania i poprawek. Czas odczytu = czas wysłania z programu kierowcy (live._t), nie czas odbioru, który skacze
+// o sekundy. Opóźnienie = typowy odstęp odczytów (ok. 4,4 s) z zapasem; przy przerwie w danych auto jedzie dalej
+// tempem ostatniego odcinka, a następny odczyt dogania łagodnie.
+var MAPCAR = {}, MAPCLK = { offs: [], iv: [], last: null };
 function mapWrap(x) { return x - Math.round(x); }      // różnica ułamków okrążenia w zakresie -0,5…0,5
-// Auto narysowane przed nowym odczytem nie cofa się (Maciej 20.11.2026, Monza: „przesuwają się do przodu, a potem
-// wracają”) – zwalnia, aż odczyt je dogoni: różnica znika wolniej, tak żeby auto jechało co najmniej 30% prędkości.
-// Auto za odczytem też nie skacze do przodu (Maciej 06.12.2026, Silverstone: „przeskakują wszystkie auta”) – dogania
-// najwyżej o połowę szybciej, niż jedzie; przy przerwie w odczytach (bywa ponad 30 s) jedzie dalej, zamiast stanąć po 8 s.
-function mapShown(id, c, t) {
-  var s = MAPCAR[id]; if (!s) return c[0];
-  var dt = Math.min(40, (t - s.t0) / 1000), v = c[3] ? 0 : s.v, tau = 0.6;
-  if (s.off > 0 && v > 0) tau = Math.min(10, Math.max(0.6, s.off / (0.7 * v)));
-  else if (s.off < 0 && v > 0) tau = Math.min(10, Math.max(0.6, -s.off / (0.5 * v)));
-  return s.f0 + v * dt + s.off * Math.exp(-dt / tau);
+function mapLag() {
+  var iv = MAPCLK.iv.slice().sort(function (a, b) { return a - b; });
+  var med = iv.length ? iv[iv.length >> 1] : 4500;
+  return Math.min(9000, Math.max(1500, med * 1.15 + 400));
 }
-function mapNewSample(m) {
-  var t = now(), seen = {};
+function mapOff() { return MAPCLK.offs.length ? Math.min.apply(null, MAPCLK.offs) : 0; }
+// chwila (w czasie odczytów), którą rysujemy: zegar płynie równo – zmiana opóźnienia albo przesunięcia zegarów
+// najwyżej o 20% szybciej / wolniej, nigdy wstecz
+function mapClock(t) {
+  var aim = t - mapOff() - mapLag(), c = MAPCLK;
+  if (c.t == null || t - c.t > 60000 || t < c.t) { c.t = t; c.tr = aim; return aim; }
+  var dt = t - c.t, tr = Math.min(c.tr + dt * 1.2, Math.max(c.tr + dt * 0.8, aim));
+  if (Math.abs(aim - tr) > 20000) tr = aim;
+  c.t = t; c.tr = tr;
+  return tr;
+}
+// Na przełomie odcinków prędkość zmienia się płynnie: położenie to średnia z ±0,8 s drogi (zmiana tempa rozkłada się
+// na 1,6 s zamiast skoku co odczyt).
+function mapShown(id, c, t) {
+  var sum = 0;
+  for (var k = -4; k <= 4; k++) sum += mapLin(id, c, t + k * 200);
+  return sum / 9;
+}
+function mapLin(id, c, t) {
+  var s = MAPCAR[id]; if (!s) return c[0];
+  var h = s.h, n = h.length;
+  if (t <= h[0][0]) return h[0][1];
+  for (var i = n - 1; i > 0; i--) {
+    if (t >= h[i - 1][0] && t <= h[i][0]) {
+      var a = h[i - 1], b = h[i];
+      return a[1] + (b[1] - a[1]) * (t - a[0]) / Math.max(1, b[0] - a[0]);
+    }
+  }
+  var L = h[n - 1];      // za ostatnim odczytem: dalej tempem ostatniego odcinka (najwyżej 30 s)
+  return L[1] + (c[3] ? 0 : s.v) * Math.min(30000, t - L[0]);
+}
+function mapNewSample(m, ts) {
+  var t = now(); if (ts == null || !(ts > 0)) ts = t;
+  MAPCLK.offs.push(t - ts); if (MAPCLK.offs.length > 30) MAPCLK.offs.shift();
+  if (MAPCLK.last != null && ts > MAPCLK.last) { MAPCLK.iv.push(ts - MAPCLK.last); if (MAPCLK.iv.length > 15) MAPCLK.iv.shift(); }
+  if (MAPCLK.last != null && ts <= MAPCLK.last) return;      // ten sam albo starszy odczyt
+  MAPCLK.last = ts;
+  var tr = MAPCLK.tr != null ? MAPCLK.tr : t - mapOff() - mapLag(), seen = {};
   (m.cars || []).forEach(function (c) {
     var id = c[6] != null ? c[6] : (c[1] + ':' + c[2]); seen[id] = 1;
-    var s = MAPCAR[id], shown = s ? mapShown(id, c, t) : c[0], lapV = c[4] > 0 ? 1 / c[4] : 0, v = lapV;
-    if (s && t > s.t0) {
-      // z odczytów (wygładzona); czas odbioru skacze o sekundy, więc najwyżej ±15% od średniej z czasu okrążenia
-      var meas = mapWrap(c[0] - s.f0) / ((t - s.t0) / 1000);
-      if (lapV) meas = Math.min(lapV * 1.15, Math.max(lapV * 0.85, meas));
-      if (meas > 0 && meas < 0.05 && !c[3]) v = s.v ? s.v * 0.7 + meas * 0.3 : meas;
+    var s = MAPCAR[id], lapV = c[4] > 0 ? 1 / (c[4] * 1000) : 0;
+    if (!s || c[3] || s.pit) { MAPCAR[id] = { h: [[ts, c[0]]], v: lapV, pit: c[3] }; return; }
+    var L = s.h[s.h.length - 1], u = L[1] + mapWrap(c[0] - L[1]);
+    if (Math.abs(u - L[1]) > 0.3) { MAPCAR[id] = { h: [[ts, c[0]]], v: lapV, pit: c[3] }; return; }   // skok (powrót do boksu)
+    if (tr > L[0]) {              // przerwa w danych: auto jechało dalej tempem ostatniego odcinka – stąd dalej
+      var past = mapLin(id, c, tr - 1000), here = mapLin(id, c, tr);
+      s.h = [[tr - 1000, past], [tr, here]]; L = s.h[1]; u = L[1] + mapWrap(c[0] - L[1]);
     }
-    var off = s ? mapWrap(shown - c[0]) : 0;
-    if (Math.abs(off) > 0.2 || c[3]) off = 0;             // duży skok (pitlane, powrót do boksu) – bez przesuwania
-    MAPCAR[id] = { f0: c[0], t0: t, v: v, off: off };
+    if (ts <= tr + 300) {
+      // rysowane auto jest już za tym odczytem – dogania łagodnie z miejsca, w którym jest
+      var spd = Math.max(s.v, lapV), aim = tr + mapLag();
+      s.h.push([aim, u + spd * (aim - ts)]);
+    } else {
+      s.h.push([ts, u]);
+      while (s.h.length > 4 && s.h[2][0] < tr - 1000) s.h.shift();
+    }
+    var k = s.h.length;
+    if (k > 1) {
+      var v = (s.h[k - 1][1] - s.h[k - 2][1]) / Math.max(1, s.h[k - 1][0] - s.h[k - 2][0]);
+      if (lapV) v = Math.min(lapV * 1.5, Math.max(lapV * 0.5, v));
+      s.v = v > 0 ? v : lapV;
+    }
+    s.pit = c[3];
   });
   Object.keys(MAPCAR).forEach(function (id) { if (!seen[id]) delete MAPCAR[id]; });
 }
 function mapTick() {
   if (document.hidden || !MAP.pts || !MAP.live || $('map-box').style.display === 'none') return;
-  var m = MAP.live, k = MAP.k, tn = now();
+  var m = MAP.live, k = MAP.k, tn = mapClock(now());
   var cars = m.cars.slice().sort(function (a, b) { return (a[5] - b[5]) || (b[1] - a[1]); });   // my na wierzchu
   var html = '';
   cars.forEach(function (c) {
