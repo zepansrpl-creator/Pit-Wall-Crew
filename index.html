@@ -1077,7 +1077,10 @@ function render(v) {
 
   var ns = st.next_stop_laps != null ? st.next_stop_laps : (st.laps_left != null ? Math.floor(st.laps_left) : null);
   // pitstop dalej niż meta – „bez postoju do mety” (Silverstone 06.12.2026: „za 15 okr.”, a do mety 13)
-  if (st.no_stop || ns != null && ns > 0 && st.laps_left != null && ns > Math.ceil(st.laps_left)) ns = 'meta';
+  // laps_left to zasięg na energii / paliwie, nie meta – do mety: limit okrążeń albo czas do końca / średnie okrążenie
+  var toFin = st.laps_to_finish != null ? st.laps_to_finish :
+    (st.time_remaining > 0 && st.avg_lap > 0 ? Math.ceil(st.time_remaining / st.avg_lap) : null);
+  if (st.no_stop || ns != null && ns > 0 && toFin != null && ns > toFin) ns = 'meta';
   var stopT = ns == null ? '—' : ns === 'meta' ? 'bez postoju do mety' : (ns <= 0 ? 'w tym okrążeniu' : 'za ' + ns + ' okr.');
   setH($('stop'), '<span class="fit">' + esc(stopT) + '</span>' + (st.save_to_plan && ns != null && ns !== 'meta' ?
     '<div class="note" style="font-size:13px;font-family:inherit;white-space:normal">wg planu – zużycie max ' + esc(st.save_to_plan) + ' / okr.</div>' : ''));
