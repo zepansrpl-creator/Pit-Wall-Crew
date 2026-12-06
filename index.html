@@ -14,7 +14,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" integrity="sha384-TnlRYaR4JYz/lpaGuaiU61PjNberSA4vjLjtF+oRC/IkohkJqnWxw5EmDSOt1vA1" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js" integrity="sha384-1/m+A1jVWbD3yiK3/vtFvm1+LjK1WLpSoDY+Kaxppwn/yP9BVSgdHTNQVOjrzUO5" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=a5e5683d"></script>
+<script src="i18n.js?v=5ffc3ccf"></script>
 <script src="i18n_core.js?v=f7332401"></script>
 <style>
   :root {
@@ -154,6 +154,9 @@
   table.plan tr.night td { background: rgba(110,130,255,.10); }
   table.plan tr.after td { opacity: .45; }
   table.plan tr.final td { background: rgba(80,200,120,.12); }
+  table.plan tr.pit td { padding-top: 2px; padding-bottom: 6px; border-top: 0; font-size: 12px; color: var(--muted); }
+  table.plan tr.pit .pitbox { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  table.plan tr.pit select, table.plan tr.pit input { font-size: 12px; }
   .pair { display: flex; gap: 6px; min-width: 0; } .grid2 .pair input { width: auto; flex: 1 1 0; min-width: 0; }
   table.plan input:not([type=checkbox]) { width: 64px; }
   details.gen > summary { cursor: pointer; font-weight: 600; }
@@ -649,10 +652,7 @@
     <div id="pit-meas" class="note" style="display:none"></div>
     <div class="scroll"><table class="edit plan">
       <thead><tr><th>Stint</th><th>Kierowca</th><th title="Ile okrążeń ma trwać stint">Okr.</th><th>Start</th><th>Zjazd</th><th>Pora</th>
-        <th title="Które opony zmienić na pitstopie po tym stincie: lewe (LP + LT), prawe (PP + PT), przód (LP + PP), tył (LT + PT) albo wszystkie cztery">Opony</th>
-        <th title="Ile trwa pitstop po tym stincie">Pitstop (s)</th>
         <th title="Bieżnik na koniec stintu (%): lewa przednia">LP</th><th title="prawa przednia">PP</th><th title="lewa tylna">LT</th><th title="prawa tylna">PT</th>
-        <th title="Ile nowych opon zostanie po tym pitstopie">Zostało</th>
         <th title="Jeśli stint ma zacząć się później (np. po naprawie) – o ile minut">Przesun. (min)</th><th></th></tr></thead>
       <tbody id="plan-rows"></tbody>
     </table></div>
@@ -2185,14 +2185,16 @@ function planTimes(rows) {
 }
 function rowsFromTable() {
   var out = [];
-  $('plan-rows').querySelectorAll('tr').forEach(function (tr, i) {
-    var r = JSON.parse(tr.dataset.keep || '{}');
+  // wiersz stintu (tr.stint) i pod nim wiersz pitstopu po tym stincie (tr.pit: opony i czas) – Maciej 05.12.2026:
+  // opony w wierszu stintu wyglądały jak opony NA ten stint, a wybiera się je na pitstopie po nim
+  $('plan-rows').querySelectorAll('tr.stint').forEach(function (tr, i) {
+    var r = JSON.parse(tr.dataset.keep || '{}'), pit = tr.nextElementSibling;
     r.n = i + 1;
     r.driver = tr.querySelector('[data-k=driver]').value;
     r.laps = num(tr.querySelector('[data-k=laps]').value) || 0;
-    r.stopS = num(tr.querySelector('[data-k=stopS]').value) || 60;
+    r.stopS = num(pit.querySelector('[data-k=stopS]').value) || 60;
     r.offsetMin = num(tr.querySelector('[data-k=offsetMin]').value) || 0;
-    setTyreKind(r, tr.querySelector('[data-k=tyre]').value);
+    setTyreKind(r, pit.querySelector('[data-k=tyre]').value);
     out.push(r);
   });
   return out;
@@ -2206,18 +2208,20 @@ function tyreSummary(info) {
 }
 function refreshTimes() {   // po każdej zmianie w tabeli: przelicz godziny bez przerysowania pól
   var rows = rowsFromTable(), info = planTimes(rows);
-  $('plan-rows').querySelectorAll('tr').forEach(function (tr, i) {
-    var r = rows[i], c = tr.querySelectorAll('td');
+  $('plan-rows').querySelectorAll('tr.stint').forEach(function (tr, i) {
+    var r = rows[i], c = tr.querySelectorAll('td'), pit = tr.nextElementSibling;
     c[0].textContent = r.n;
     c[3].textContent = r._start ? hhmm(r._start) : '';
     c[4].textContent = r._final ? 'META (' + r._lapsFin + ' okr.)' : (r._end ? hhmm(r._end) : '');
     c[5].textContent = r._start ? TR(r._night ? 'noc' : 'dzień') + (simHm(r._start, S.settings || {}) ? ' · ' + TR(simHm(r._start, S.settings || {}) + ' w grze') : '') : '';
-    tr.className = (r._night ? 'night ' : '') + (r._after ? 'after ' : '') + (r._final ? 'final' : '');
+    tr.className = 'stint ' + (r._night ? 'night ' : '') + (r._after ? 'after ' : '') + (r._final ? 'final' : '');
     for (var k = 0; k < 4; k++) {
-      var td = c[8 + k], v = r._tread ? Math.round(r._tread[k]) : '';
+      var td = c[6 + k], v = r._tread ? Math.round(r._tread[k]) : '';
       td.textContent = v; td.style.background = v === '' ? '' : v >= 75 ? 'rgba(80,200,120,.25)' : v >= 65 ? 'rgba(230,200,60,.28)' : 'rgba(240,120,60,.35)';
     }
-    c[12].textContent = r._left == null ? '' : r._left;
+    pit.style.display = r._final || r._after ? 'none' : '';
+    pit.querySelector('.pit-n').textContent = TR('Pitstop po stincie {0}:').replace('{0}', r.n);
+    pit.querySelector('.pit-left').textContent = r._left == null ? '' : '· ' + TR('zostanie nowych opon: {0}').replace('{0}', r._left);
     var av = r.driver && !r._after ? availOf(r.driver, r._start, r._end) : '';
     c[1].className = av ? 'dconf-' + av : '';
     c[1].title = av === 'no' ? TR('{a} jest wtedy niedostępny').replace('{a}', r.driver) : av === 'ask' ? TR('{a}: tylko awaryjnie').replace('{a}', r.driver) : '';
@@ -2235,14 +2239,18 @@ function editPlan(rows) {
     var sel = '<select data-k="driver"><option value="">—</option>' + names.map(function (d) {
       return '<option' + (d === r.driver ? ' selected' : '') + '>' + esc(d) + '</option>'; }).join('') + '</select>';
     var inp = function (k, v, w) { return '<input data-k="' + k + '" size="' + w + '" inputmode="numeric" value="' + esc(String(v == null ? '' : v).replace('.', ',')) + '">'; };
-    var kind = tyreKind(r), TY = [['', '—'], ['L', 'lewe'], ['R', 'prawe'], ['F', 'przód'], ['B', 'tył'], ['4', '4 opony']];
+    var kind = tyreKind(r), TY = [['', 'bez zmiany opon'], ['4', 'zmień 4 opony'], ['L', 'zmień lewe'], ['R', 'zmień prawe'],
+                                  ['F', 'zmień przód'], ['B', 'zmień tył']];
     var tsel = '<select data-k="tyre">' + TY.map(function (o) {
       return '<option value="' + o[0] + '"' + (o[0] === kind ? ' selected' : '') + '>' + esc(TR(o[1])) + '</option>'; }).join('') + '</select>';
-    return '<tr data-keep="' + esc(JSON.stringify(keep)) + '"><td></td><td>' + sel + '</td><td>' + inp('laps', r.laps, 3) +
-      '</td><td></td><td></td><td></td><td>' + tsel + '</td><td>' + inp('stopS', r.stopS, 3) +
-      '</td><td class="tr"></td><td class="tr"></td><td class="tr"></td><td class="tr"></td><td></td><td>' + inp('offsetMin', r.offsetMin || 0, 3) + '</td><td><button class="second" data-del title="Usuń stint">×</button></td></tr>';
+    return '<tr class="stint" data-keep="' + esc(JSON.stringify(keep)) + '"><td></td><td>' + sel + '</td><td>' + inp('laps', r.laps, 3) +
+      '</td><td></td><td></td><td></td>' +
+      '<td class="tr"></td><td class="tr"></td><td class="tr"></td><td class="tr"></td><td>' + inp('offsetMin', r.offsetMin || 0, 3) + '</td><td><button class="second" data-del title="Usuń stint">×</button></td></tr>' +
+      '<tr class="pit"><td>↳</td><td colspan="11"><span class="pitbox"><span class="pit-n"></span>' + tsel +
+      '<span title="' + TH('Ile trwa pitstop po tym stincie') + '">' + inp('stopS', r.stopS, 3) + ' s</span><span class="pit-left"></span></span></td></tr>';
   }).join('');
-  $('plan-rows').querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { b.closest('tr').remove(); PLAN_DIRTY = true; refreshTimes(); }; });
+  $('plan-rows').querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () {
+    var tr = b.closest('tr'); if (tr.nextElementSibling) tr.nextElementSibling.remove(); tr.remove(); PLAN_DIRTY = true; refreshTimes(); }; });
   $('plan-rows').querySelectorAll('input, select').forEach(function (el) {
     el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', function () {
       PLAN_DIRTY = true;
@@ -2336,7 +2344,7 @@ function pitMeas() {   // zmierzone czasy pitstopu z wyścigu (program kierowcy)
     if (b) b.onclick = function () {
       PLAN_DIRTY = true;
       $('g-s0').value = pt['0']; $('g-s2').value = pt['2']; $('g-s4').value = pt['4'];
-      $('plan-rows').querySelectorAll('tr').forEach(function (tr) {
+      $('plan-rows').querySelectorAll('tr.pit').forEach(function (tr) {
         var n = tyreN(setTyreKind({}, tr.querySelector('[data-k=tyre]').value));
         tr.querySelector('[data-k=stopS]').value = pt[String(n)];
       });
@@ -4160,10 +4168,13 @@ var MAPCAR = {};
 function mapWrap(x) { return x - Math.round(x); }      // różnica ułamków okrążenia w zakresie -0,5…0,5
 // Auto narysowane przed nowym odczytem nie cofa się (Maciej 20.11.2026, Monza: „przesuwają się do przodu, a potem
 // wracają”) – zwalnia, aż odczyt je dogoni: różnica znika wolniej, tak żeby auto jechało co najmniej 30% prędkości.
+// Auto za odczytem też nie skacze do przodu (Maciej 06.12.2026, Silverstone: „przeskakują wszystkie auta”) – dogania
+// najwyżej o połowę szybciej, niż jedzie; przy przerwie w odczytach (bywa ponad 30 s) jedzie dalej, zamiast stanąć po 8 s.
 function mapShown(id, c, t) {
   var s = MAPCAR[id]; if (!s) return c[0];
-  var dt = Math.min(8, (t - s.t0) / 1000), v = c[3] ? 0 : s.v, tau = 0.6;
-  if (s.off > 0 && v > 0) tau = Math.min(8, Math.max(0.6, s.off / (0.7 * v)));
+  var dt = Math.min(40, (t - s.t0) / 1000), v = c[3] ? 0 : s.v, tau = 0.6;
+  if (s.off > 0 && v > 0) tau = Math.min(10, Math.max(0.6, s.off / (0.7 * v)));
+  else if (s.off < 0 && v > 0) tau = Math.min(10, Math.max(0.6, -s.off / (0.5 * v)));
   return s.f0 + v * dt + s.off * Math.exp(-dt / tau);
 }
 function mapNewSample(m) {
@@ -4172,13 +4183,13 @@ function mapNewSample(m) {
     var id = c[6] != null ? c[6] : (c[1] + ':' + c[2]); seen[id] = 1;
     var s = MAPCAR[id], shown = s ? mapShown(id, c, t) : c[0], lapV = c[4] > 0 ? 1 / c[4] : 0, v = lapV;
     if (s && t > s.t0) {
-      // z odczytów (wygładzona); czas odbioru skacze o sekundy, więc najwyżej ±40% od średniej z czasu okrążenia
+      // z odczytów (wygładzona); czas odbioru skacze o sekundy, więc najwyżej ±15% od średniej z czasu okrążenia
       var meas = mapWrap(c[0] - s.f0) / ((t - s.t0) / 1000);
-      if (lapV) meas = Math.min(lapV * 1.4, Math.max(lapV * 0.6, meas));
+      if (lapV) meas = Math.min(lapV * 1.15, Math.max(lapV * 0.85, meas));
       if (meas > 0 && meas < 0.05 && !c[3]) v = s.v ? s.v * 0.7 + meas * 0.3 : meas;
     }
     var off = s ? mapWrap(shown - c[0]) : 0;
-    if (Math.abs(off) > 0.08) off = 0;                    // duży skok (pitlane, powrót do boksu) – bez przesuwania
+    if (Math.abs(off) > 0.2 || c[3]) off = 0;             // duży skok (pitlane, powrót do boksu) – bez przesuwania
     MAPCAR[id] = { f0: c[0], t0: t, v: v, off: off };
   });
   Object.keys(MAPCAR).forEach(function (id) { if (!seen[id]) delete MAPCAR[id]; });
