@@ -14,7 +14,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" integrity="sha384-TnlRYaR4JYz/lpaGuaiU61PjNberSA4vjLjtF+oRC/IkohkJqnWxw5EmDSOt1vA1" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js" integrity="sha384-1/m+A1jVWbD3yiK3/vtFvm1+LjK1WLpSoDY+Kaxppwn/yP9BVSgdHTNQVOjrzUO5" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=d7509f85"></script>
+<script src="i18n.js?v=c2af6693"></script>
 <script src="i18n_core.js?v=f7332401"></script>
 <style>
   :root {
@@ -151,6 +151,8 @@
   table.plan td { white-space: nowrap; font-family: var(--mono); font-size: 13px; }
   table.plan select { padding: 5px 6px; font-size: 13px; }
   table.plan input[type=checkbox] { width: 18px; height: 18px; }
+  table.plan thead tr.grp th { padding-bottom: 0; border-bottom: 0; text-align: center; }
+  table.plan thead tr.grp th[colspan="4"] { border-bottom: 1px solid var(--line, rgba(255,255,255,.15)); }
   table.plan tr.night td { background: rgba(110,130,255,.10); }
   table.plan tr.after td { opacity: .45; }
   table.plan tr.final td { background: rgba(80,200,120,.12); }
@@ -644,6 +646,8 @@
         <label>W nocy zużycie mniejsze o (%)<input id="g-nw" inputmode="numeric" value="15"></label>
         <label>Opony na start zużyte (%)<input id="g-qw" inputmode="decimal" value="0" title="Komplet po kwalifikacjach bywa lekko zużyty – np. 3–5%. 0 = nowe opony na start"></label>
         <label style="grid-column:span 2">Pomiary: tor i auto / kierowca<span class="pair"><select id="g-msrc" aria-label="Tor i auto" style="width:auto;flex:2 1 0;min-width:0"><option value="">–</option></select><select id="g-mdrv" aria-label="Kierowca" style="width:auto;flex:1 1 0;min-width:0"><option value="">wszyscy</option></select><button class="second" id="b-wmeas" type="button" title="Zużycie opon i czasy pitstopu zmierzone przez programy kierowców (zapisują się same, także w treningu)">Wczytaj</button></span></label>
+        <label class="chk" style="grid-column:span 2" title="Każdy stint liczy zużycie opon kierowcy, który go jedzie, i zużycie, przy którym jego tempo gwałtownie spadło (z pomiarów programów kierowców). Bez pomiarów kierowcy – wpisane wyżej"><input type="checkbox" id="g-wdrv"> Zużycie opon i gwałtowny spadek przyczepności osobno dla każdego kierowcy (z pomiarów)</label>
+        <div id="g-wdrv-info" class="note" style="grid-column:span 2"></div>
         <label>Pitstop (s): bez opon / 2 opony / 4 opony<span class="pair"><input id="g-s0" inputmode="numeric" value="60"><input id="g-s2" inputmode="numeric" value="65"><input id="g-s4" inputmode="numeric" value="72"></span></label>
       </div>
       <div class="btnrow"><button id="b-gen" class="second">Rozpisz plan</button><span id="gen-ok" class="note"></span></div>
@@ -651,7 +655,8 @@
     <p class="note" id="tyre-sum"></p>
     <div id="pit-meas" class="note" style="display:none"></div>
     <div class="scroll"><table class="edit plan">
-      <thead><tr><th>Stint</th><th>Kierowca</th><th title="Ile okrążeń ma trwać stint">Okr.</th><th>Start</th><th>Zjazd</th><th>Pora</th>
+      <thead><tr class="grp"><th colspan="6"></th><th colspan="4" title="Bieżnik na koniec stintu (%)">Opony po stincie</th><th colspan="2"></th></tr>
+        <tr><th>Stint</th><th>Kierowca</th><th title="Ile okrążeń ma trwać stint">Okr.</th><th>Start</th><th>Zjazd</th><th id="plan-pora">Pora</th>
         <th title="Bieżnik na koniec stintu (%): lewa przednia">LP</th><th title="prawa przednia">PP</th><th title="lewa tylna">LT</th><th title="prawa tylna">PT</th>
         <th title="Jeśli stint ma zacząć się później (np. po naprawie) – o ile minut">Przesun. (min)</th><th></th></tr></thead>
       <tbody id="plan-rows"></tbody>
@@ -1948,6 +1953,11 @@ function editSettings() {
     if (s[x[1]] != null && document.activeElement !== $(x[0])) $(x[0]).value = s[x[1]];
   });
   if (!planRows().length) $('gen-box').open = true;
+  if ($('g-wdrv').checked !== !!s.wearByDriver) {
+    $('g-wdrv').checked = !!s.wearByDriver;
+    if (s.wearByDriver) { if (MEAS) { drvWearBuild(); drvWearInfo(); } else loadMeas(function () { drvWearBuild(); drvWearInfo(); refreshTimes(); }); }
+    else { DRVW = null; drvWearInfo(); }
+  }
   editPlan();
 }
 $('b-set').onclick = function () {
@@ -2058,6 +2068,64 @@ function wearRates() {
   for (var k = 0; k < 4; k++) { var el = $('g-w' + k); w.push(el && num(el.value) ? num(el.value) : ((s.wear || [])[k] || WEAR_DEF[k])); }
   return w;
 }
+// Zużycie według kierowcy (Maciej 07.12.2026): każdy stint – zużycie opon tego, kto go jedzie, i jego „ściana” (przy
+// ilu % zużycia tempo trwale spadło – z przejazdu, team/wearlog.cliff_of). Bez pomiarów kierowcy – wpisane zużycie.
+var DRVW = null;
+function drvWearBuild() {
+  DRVW = null;
+  if (!$('g-wdrv').checked || !MEAS) return;
+  var st = (S.live || {}).state || {}, key = $('g-msrc').value || (st.track && st.car ? wearKey(st.track) + '__' + wearKey(st.car) : '');
+  if (!key) return;
+  var by = {};
+  measOf(key, '').wear.forEach(function (x) {
+    var d = x.driver || ''; if (!d) return;
+    var o = by[d] = by[d] || { w: [0, 0, 0, 0], laps: 0, cliff: null, okTo: 0 };
+    for (var k = 0; k < 4; k++) o.w[k] += (+x.rates[k] || 0) * x.laps;
+    o.laps += x.laps;
+    if (x.cliff != null && +x.cliff > 0) o.cliff = o.cliff == null ? +x.cliff : Math.min(o.cliff, +x.cliff);
+    if (x.maxw != null) o.okTo = Math.max(o.okTo, +x.maxw || 0);
+    if (x.drop != null && +x.drop > 0) (o.drops = o.drops || []).push(+x.drop);
+  });
+  Object.keys(by).forEach(function (d) {
+    var o = by[d]; o.rates = o.w.map(function (v) { return o.laps ? v / o.laps : 0; });
+    if (o.drops) { o.drops.sort(function (a, b) { return a - b; }); o.drop = o.drops[o.drops.length >> 1]; }
+  });
+  DRVW = by;
+}
+function drvWearOf(name) {
+  if (!DRVW || !name) return null;
+  var names = Object.keys(DRVW), hit = DRVW[name] ? name : ktoMatch(name, names);
+  return hit ? DRVW[hit] : null;
+}
+function rowRates(r, rates) { var d = drvWearOf(r && r.driver); return d && d.laps ? d.rates : rates; }
+function rowCliff(r) { var d = drvWearOf(r && r.driver); return d && d.cliff ? d.cliff : Infinity; }
+// Za gwałtownym spadkiem przyczepności da się jechać, tylko wolniej (Maciej 08.12.2026: czasem opłaca się dojechać
+// kilka okrążeń na komplecie): tyle okrążeń za granicą, ile kosztuje mniej niż zmiana jednej strony opon.
+// Koszt k okrążeń: k × spadek (z pomiarów kierowcy, bez nich 2,5 s) + 0,3 s więcej z każdym kolejnym okrążeniem.
+var CLIFF_DROP = 2.5, CLIFF_GROW = 0.3, CLIFF_HARD = 92;
+function pastCost(k, drop) { return k <= 0 ? 0 : k * drop + CLIFF_GROW * k * (k - 1) / 2; }
+function rowCliffSoft(r, rr, f) {   // granica z zapasem na opłacalną jazdę za nią (najszybciej zużywana opona)
+  var c = rowCliff(r); if (!isFinite(c)) return c;
+  return Math.min(CLIFF_HARD, c + pastLapsOk(r) * Math.max.apply(null, rr) * (f || 1));
+}
+function pastLapsOk(r) {      // ile okrążeń za granicą tego kierowcy kosztuje mniej niż zmiana dwóch opon
+  var d = drvWearOf(r && r.driver), drop = d && d.drop ? d.drop : CLIFF_DROP, st = stopTimes(), ch = Math.max(0, st[1] - st[0]), k = 0;
+  while (k < 30 && pastCost(k + 1, drop) <= ch) k++;
+  return k;
+}
+function drvWearInfo() {
+  var el = $('g-wdrv-info'); if (!el) return;
+  if (!$('g-wdrv').checked) { el.textContent = ''; return; }
+  if (!DRVW || !Object.keys(DRVW).length) { el.textContent = TR('Brak pomiarów kierowców dla tego toru i auta – plan liczy wpisane zużycie.'); return; }
+  el.textContent = Object.keys(DRVW).sort().map(function (d) {
+    var o = DRVW[d], f = function (v) { return String(Math.round(v * 100) / 100).replace('.', ','); };
+    return d + ': ' + o.rates.map(f).join(' / ') + ' ' + TR('%/okr.') + (o.cliff ? ' · ' + TR('gwałtowny spadek przy ok. {0}%').replace('{0}', Math.round(o.cliff)) : '');
+  }).join(' · ');
+}
+$('g-wdrv').onchange = function () {
+  var go = function () { drvWearBuild(); drvWearInfo(); if (PT) PT('settings').update({ wearByDriver: $('g-wdrv').checked }).catch(function () {}); refreshTimes(); };
+  if ($('g-wdrv').checked && !MEAS) loadMeas(go); else go();
+};
 // Opony optymalnie: limit opon → ile zmian po każdej stronie i gdzie, żeby najbardziej zużyta opona była jak najmniej
 // zużyta (równo); tam, gdzie zużycie musi być największe – w nocy i po prawej stronie.
 function startWear() { var q = num(($('g-qw') || {}).value); return q > 0 && q < 60 ? q : 0; }   // komplet po kwalifikacjach
@@ -2065,13 +2133,28 @@ function optimizeTyres(rows, budget, rates, nf, q0) {
   var st = rows.filter(function (r) { return !r._after; }), N = st.length;
   if (N < 2) return;
   var K = budget ? Math.max(0, Math.floor((budget - 4) / 2)) : N - 1;   // zmian jednej strony (po 2 opony)
-  var side = [Math.max(rates[0], rates[2]), Math.max(rates[1], rates[3])];   // lewa / prawa: decyduje szybciej zużywana
-  function wearOf(i, sd) { var r = st[i]; return (r._final ? r._lapsFin : r.laps) * side[sd] * (r._night ? nf : 1); }
+  // lewa / prawa: decyduje szybciej zużywana – dla każdego stintu zużycie jego kierowcy (gdy włączone)
+  function side(i, sd) { var rr = rowRates(st[i], rates); return sd === 0 ? Math.max(rr[0], rr[2]) : Math.max(rr[1], rr[3]); }
+  function wearOf(i, sd) { var r = st[i]; return (r._final ? r._lapsFin : r.laps) * side(i, sd) * (r._night ? nf : 1); }
   var q = q0 || 0;   // opony na start już trochę zużyte (kwalifikacje): pierwszy odcinek każdej strony zaczyna od q
+  // „ściana” kierowcy: na koniec jego stintu opona nie może być bardziej zużyta (gdy jeden stint sam ją przekracza – bez limitu)
+  var useCliff = true;
+  function lim(i, sd) {
+    var c = useCliff ? rowCliff(st[i]) : Infinity;
+    if (!isFinite(c)) return c;
+    var r = st[i], per = side(i, sd) * (r._night ? nf : 1);
+    c = Math.min(CLIFF_HARD, c + pastLapsOk(r) * per);     // kilka okrążeń za granicą, gdy to tańsze niż zmiana opon
+    return wearOf(i, sd) + (i === 0 ? q : 0) > c ? Infinity : c;
+  }
   function runW(a, b, sd) { var x = a === 0 ? q : 0; for (var i = a; i <= b; i++) x += wearOf(i, sd); return x; }
-  function changesFor(T, sd) {   // najmniej zmian, żeby żadna opona nie zużyła się bardziej niż T
+  function segOk(a, b, sd) { var x = a === 0 ? q : 0; for (var i = a; i <= b; i++) { x += wearOf(i, sd); if (x > lim(i, sd) + 1e-9) return false; } return true; }
+  function changesFor(T, sd) {   // najmniej zmian, żeby żadna opona nie zużyła się bardziej niż T (i niż ściana kierowcy)
     var c = 0, cum = q;
-    for (var i = 0; i < N; i++) { var w = wearOf(i, sd); if (w > T + 1e-9 || (i === 0 && q + w > T + 1e-9)) return 1e9; if (cum + w > T + 1e-9) { c++; cum = w; } else cum += w; }
+    for (var i = 0; i < N; i++) {
+      var w = wearOf(i, sd), L = Math.min(T, lim(i, sd));
+      if (w > T + 1e-9 || (i === 0 && q + w > T + 1e-9)) return 1e9;
+      if (cum + w > L + 1e-9) { c++; cum = w; } else cum += w;
+    }
     return c;
   }
   function bestMax(k, sd) {      // najmniejsze możliwe maksymalne zużycie przy k zmianach
@@ -2079,6 +2162,8 @@ function optimizeTyres(rows, budget, rates, nf, q0) {
     for (var it = 0; it < 40; it++) { var m = (lo + hi) / 2; if (changesFor(m, sd) <= k) hi = m; else lo = m; }
     return hi;
   }
+  // ściany kierowców nie da się utrzymać w limicie opon – plan jak bez nich (komórki za ścianą będą czerwone)
+  if (changesFor(1e9, 0) + changesFor(1e9, 1) > K) useCliff = false;
   var maxK = N - 1, best = null;
   for (var kL = 0; kL <= Math.min(K, maxK); kL++) {
     var kR = Math.min(K - kL, maxK);
@@ -2095,7 +2180,7 @@ function optimizeTyres(rows, budget, rates, nf, q0) {
     for (var e = 1; e <= N; e++) for (var c2 = 0; c2 <= k; c2++) for (var a = 0; a < e; a++) {
       var cPrev = a === 0 ? 0 : c2 - 1;
       if (cPrev < 0 || (a === 0 && c2 !== 0) || dp[a][cPrev] >= INF) continue;
-      var w = runW(a, e - 1, sd); if (w > T) continue;
+      var w = runW(a, e - 1, sd); if (w > T || !segOk(a, e - 1, sd)) continue;
       var nights = 0; for (var q = a; q < e; q++) if (st[q]._night) nights++;
       var pen = w * w * (nights * 2 >= e - a ? 1 : 1.3);
       if (dp[a][cPrev] + pen < dp[e][c2]) { dp[e][c2] = dp[a][cPrev] + pen; from[e][c2] = a; }
@@ -2117,8 +2202,8 @@ var AXLE_GAIN = 1.0;   // o ile punktów % (bieżnika) musi wyjść lepiej
 function tyrePeak(sts, rates, nf, q0) {   // najbardziej zużyta opona (%) w wyścigu przy zmianach z wierszy
   var w = [q0, q0, q0, q0], peak = 0;
   sts.forEach(function (r) {
-    var lp = r._final ? r._lapsFin : r.laps, f = r._night ? nf : 1;
-    for (var k = 0; k < 4; k++) { w[k] += lp * rates[k] * f; if (w[k] > peak) peak = w[k]; }
+    var lp = r._final ? r._lapsFin : r.laps, f = r._night ? nf : 1, rr = rowRates(r, rates), cl = rowCliffSoft(r, rr, f);
+    for (var k = 0; k < 4; k++) { w[k] += lp * rr[k] * f; if (w[k] > peak) peak = w[k]; if (w[k] > cl) peak = Math.max(peak, 1000 + w[k]); }
     if (!r._final) { var tw = tyreWheels(r); for (var k2 = 0; k2 < 4; k2++) if (tw[k2]) w[k2] = 0; }
   });
   return peak;
@@ -2132,9 +2217,10 @@ function axleBetter(rows, budget, rates, nf, q0) {
   var ACT = [[0, 0, 0, 0, ''], [1, 0, 1, 0, 'L'], [0, 1, 0, 1, 'R'], [1, 1, 0, 0, 'F'], [0, 0, 1, 1, 'B'], [1, 1, 1, 1, '4']];
   var beam = [{ w: [q0, q0, q0, q0], used: 4, peak: 0, sq: 0, acts: [] }], BW = 400;
   for (var i = 0; i < N; i++) {
-    var r = sts[i], lp = r._final ? r._lapsFin : r.laps, f = r._night ? nf : 1, next = [];
+    var r = sts[i], lp = r._final ? r._lapsFin : r.laps, f = r._night ? nf : 1, next = [], rr = rowRates(r, rates), cl = rowCliffSoft(r, rr, f);
     beam.forEach(function (b) {
-      var w = b.w.map(function (x, k) { return x + lp * rates[k] * f; }), pk = Math.max(b.peak, w[0], w[1], w[2], w[3]);
+      var w = b.w.map(function (x, k) { return x + lp * rr[k] * f; }), pk = Math.max(b.peak, w[0], w[1], w[2], w[3]);
+      if (Math.max(w[0], w[1], w[2], w[3]) > cl) pk = Math.max(pk, 1000 + Math.max(w[0], w[1], w[2], w[3]));   // za ścianą kierowcy
       if (r._final || i === N - 1) { next.push({ w: w, used: b.used, peak: pk, sq: b.sq, acts: b.acts }); return; }
       ACT.forEach(function (a) {
         var n = a[0] + a[1] + a[2] + a[3];
@@ -2170,7 +2256,7 @@ function planTimes(rows) {
   var used = 4, fin = false, rates = wearRates(), nf = 1 - (num(($('g-nw') || {}).value) || 0) / 100, q = startWear(), wear = [q, q, q, q];
   var budget = s.tyreBudget;
   rows.forEach(function (r) {
-    r._after = fin; r._final = false; r._tread = null; r._left = null;
+    r._after = fin; r._final = false; r._tread = null; r._left = null; r._cliff = null;
     if (!t || fin) { r._start = r._end = null; r._night = false; return; }
     t += (r.offsetMin || 0) * 60000; r._start = t;
     var e = t + (r.laps || 0) * lap * 1000;
@@ -2178,8 +2264,11 @@ function planTimes(rows) {
     r._end = e; r._night = isNight(t, s);
     var lp = r._final ? r._lapsFin : (r.laps || 0);
     if (rates) {
-      for (var k = 0; k < 4; k++) wear[k] += lp * rates[k] * (r._night ? nf : 1);
+      var rr = rowRates(r, rates), cl = rowCliff(r);
+      for (var k = 0; k < 4; k++) wear[k] += lp * rr[k] * (r._night ? nf : 1);
       r._tread = wear.map(function (w) { return Math.max(0, 100 - w); });
+      r._cliff = isFinite(cl) && Math.max.apply(null, wear) > cl ? cl : null;     // za gwałtownym spadkiem kierowcy
+      r._cliffOk = r._cliff != null && Math.max.apply(null, wear) <= rowCliffSoft(r, rr, r._night ? nf : 1);   // ale opłaca się
       if (!r._final) { var tw = tyreWheels(r); for (var k2 = 0; k2 < 4; k2++) if (tw[k2]) wear[k2] = 0; }
     }
     if (!r._final) used += tyreN(r);
@@ -2212,17 +2301,24 @@ function tyreSummary(info) {
   $('tyre-sum').style.color = b && info.used > b ? 'var(--bad)' : '';
 }
 function refreshTimes() {   // po każdej zmianie w tabeli: przelicz godziny bez przerysowania pól
-  var rows = rowsFromTable(), info = planTimes(rows);
+  var rows = rowsFromTable(), info = planTimes(rows), simOn = false;
   $('plan-rows').querySelectorAll('tr.stint').forEach(function (tr, i) {
     var r = rows[i], c = tr.querySelectorAll('td'), pit = tr.nextElementSibling;
     c[0].textContent = r.n;
     c[3].textContent = r._start ? hhmm(r._start) : '';
     c[4].textContent = r._final ? 'META (' + r._lapsFin + ' okr.)' : (r._end ? hhmm(r._end) : '');
-    c[5].textContent = r._start ? TR(r._night ? 'noc' : 'dzień') + (simHm(r._start, S.settings || {}) ? ' · ' + TR(simHm(r._start, S.settings || {}) + ' w grze') : '') : '';
+    // godzina na torze: „w grze” w tytule kolumny, nie w każdej komórce (prośba kierowcy 08.12.2026)
+    var sh = r._start ? simHm(r._start, S.settings || {}) : '';
+    if (sh) simOn = true;
+    c[5].textContent = r._start ? TR(r._night ? 'noc' : 'dzień') + (sh ? ' · ' + sh : '') : '';
     tr.className = 'stint ' + (r._night ? 'night ' : '') + (r._after ? 'after ' : '') + (r._final ? 'final' : '');
     for (var k = 0; k < 4; k++) {
       var td = c[6 + k], v = r._tread ? Math.round(r._tread[k]) : '';
       td.textContent = v; td.style.background = v === '' ? '' : v >= 75 ? 'rgba(80,200,120,.25)' : v >= 65 ? 'rgba(230,200,60,.28)' : 'rgba(240,120,60,.35)';
+      var over = r._cliff != null && v !== '' && 100 - v > r._cliff;
+      if (over) td.style.background = r._cliffOk ? 'rgba(240,140,40,.55)' : 'rgba(230,60,60,.55)';
+      td.title = over ? TR('{a}: przy ok. {0}% zużycia tempo gwałtownie spada').replace('{a}', r.driver).replace('{0}', Math.round(r._cliff)) +
+        (r._cliffOk ? ' – ' + TR('kilka okrążeń po mocnym spadku przyczepności kosztuje mniej niż zmiana opon') : '') : '';
     }
     pit.style.display = r._final || r._after ? 'none' : '';
     pit.querySelector('.pit-n').textContent = TR('Pitstop po stincie {0}:').replace('{0}', r.n);
@@ -2231,6 +2327,7 @@ function refreshTimes() {   // po każdej zmianie w tabeli: przelicz godziny bez
     c[1].className = av ? 'dconf-' + av : '';
     c[1].title = av === 'no' ? TR('{a} jest wtedy niedostępny').replace('{a}', r.driver) : av === 'ask' ? TR('{a}: tylko awaryjnie').replace('{a}', r.driver) : '';
   });
+  $('plan-pora').textContent = TR(simOn ? 'Pora · godzina w grze' : 'Pora');
   tyreSummary(info);
 }
 function planRows() { var r = S.plan; return (Array.isArray(r) ? r : Object.values(r || {})).filter(Boolean).sort(function (a, b) { return (a.n || 0) - (b.n || 0); }).map(legacyTyres); }
@@ -2276,6 +2373,7 @@ function readPlan() {
   });
 }
 $('b-gen').onclick = function () {
+  if ($('g-wdrv').checked && !DRVW) { loadMeas(function () { drvWearBuild(); drvWearInfo(); DRVW = DRVW || {}; $('b-gen').onclick(); }); return; }
   var s = S.settings || {}, laps = num($('g-laps').value);
   // czas okrążenia i długość wyścigu: wpisane w „1. Wyścig” (także niezapisane), a gdy pole puste – zapisane
   var given = function (id, parse, saved) { var raw = String(($(id) || {}).value || '').trim(); return raw ? parse(raw) : saved; };
@@ -3737,11 +3835,11 @@ function lapCont(cur, l) {
 function lapSessions() {
   var ls = LAPS.filter(function (l) { return l && l.t; }).slice().sort(function (a, b) { return a.t - b.t; }), out = [], curs = {};
   ls.forEach(function (l) {
-    var k = carK(l), cur = curs[k];
-    if (!cur || (l.sess && cur.sess && l.sess !== cur.sess && !lapCont(cur, l)) || (!(l.sess && cur.sess) && l.t - cur.end > SESSION_GAP_MS)) {
-      cur = curs[k] = { id: 's' + out.length, car: k, sess: l.sess || '', start: l.t, end: l.t, kind: l.kind || '', laps: [] }; out.push(cur); }
+    var k = carK(l), cur = lapPick(curs[k] = curs[k] || [], l);
+    if (!cur) {
+      cur = { id: 's' + out.length, car: k, sess: l.sess || '', start: l.t, end: l.t, kind: l.kind || '', laps: [] }; curs[k].push(cur); out.push(cur); }
     if (!cur.sess && l.sess) cur.sess = l.sess;
-    cur.end = l.t; cur.laps.push(l); l._s = cur.id; cur.lastLap = +l.lap || 0;
+    cur.end = l.t; cur.laps.push(l); l._s = cur.id; cur.lastLap = Math.max(cur.lastLap || 0, +l.lap || 0);
   });
   return out.sort(function (a, b) { return b.end - a.end; });
 }
@@ -3854,6 +3952,22 @@ function mateCmp(mc) {
 
 // ------------------------------------------------------------------ podsumowanie sesji (z okrążeń)
 var SESSION_GAP_MS = 45 * 60e3;     // przerwa dłuższa niż 45 min = nowa sesja
+// to samo auto w tej samej sesji gry, choć numer sesji z programu jest inny: każdy program (kierowca, kolega patrzący
+// z boku) ma swój numer, a okrążenia z dwóch programów się przeplatają (Silverstone 6 h, 06.12.2026: jeden wyścig jako
+// kilkanaście sesji po 1–2 okr.). Nowa sesja: przerwa ponad 45 min, inny rodzaj sesji albo okrążenia liczone od nowa.
+// otwarta sesja tego auta, do której pasuje okrążenie: ten sam numer sesji albo ta sama sesja gry (lapSame).
+// Kilka naraz: w trakcie wyścigu kolega jeździł trening tym samym autem (Silverstone 06.12.2026, 17:20–17:33)
+function lapPick(list, l) {
+  var i, c;
+  for (i = list.length - 1; i >= 0; i--) { c = list[i]; if (l.sess && c.sess === l.sess && l.t - c.end <= SESSION_GAP_MS) return c; }
+  for (i = list.length - 1; i >= 0; i--) { c = list[i]; if (lapSame(c, l) || (!(l.sess && c.sess) && l.t - c.end <= SESSION_GAP_MS && lapCont(c, l))) return c; }
+  for (i = list.length - 1; i >= 0; i--) { c = list[i]; if (!(l.sess && c.sess) && l.t - c.end <= SESSION_GAP_MS && (!c.kind || !l.kind || c.kind === l.kind)) return c; }
+  return null;
+}
+function lapSame(cur, l) {
+  return l.t - cur.end <= SESSION_GAP_MS && (!cur.kind || !l.kind || cur.kind === l.kind) &&
+    cur.lastLap > 0 && +l.lap >= cur.lastLap - 2;
+}
 function carK(l) { return String(l.veh || ''); }      // auto (wpis w grze z numerem) – kilka aut zespołu w jednym wyścigu
 function lapNotes(l) { return String(l.notes || ''); }
 function lapClean(l) { return l.time > 0 && !/aleja|pitlane|FCY|SC|nieważne/.test(lapNotes(l)); }
@@ -3874,12 +3988,16 @@ function lapSummary(laps) {
   var ls = laps.filter(function (l) { return l && l.t; }).slice().sort(function (a, b) { return a.t - b.t; });
   var sessions = [], curs = {};      // osobno każde auto zespołu (kilka aut w jednym wyścigu)
   ls.forEach(function (l) {
-    var k = carK(l), cur = curs[k];
+    var k = carK(l), cur = lapPick(curs[k] = curs[k] || [], l);
     // nowa sesja: inny numer sesji z programu (każdy wyścig osobno, także jeden po drugim) albo długa przerwa
-    if (!cur || l.t - cur.end > SESSION_GAP_MS || (l.sess && cur.sess && l.sess !== cur.sess && !lapCont(cur, l))) {
-      cur = curs[k] = { start: l.t, end: l.t, laps: [], car: k, sess: l.sess || '' }; sessions.push(cur); }
+    if (!cur) {
+      cur = { start: l.t, end: l.t, laps: [], car: k, sess: l.sess || '', kind: l.kind || '' }; curs[k].push(cur); sessions.push(cur); }
     if (!cur.sess && l.sess) cur.sess = l.sess;
-    cur.laps.push(l); cur.end = l.t; cur.lastLap = +l.lap || 0;
+    if (!cur.kind && l.kind) cur.kind = l.kind;
+    cur.seen = cur.seen || {};
+    if (+l.lap > 0 && cur.seen[+l.lap]) return;     // to samo okrążenie z programu drugiego kierowcy – raz
+    cur.seen[+l.lap] = 1;
+    cur.laps.push(l); cur.end = l.t; cur.lastLap = Math.max(cur.lastLap || 0, +l.lap || 0);
   });
   sessions.sort(function (a, b) { return a.start - b.start; });
   sessions.forEach(function (s) {
@@ -3898,7 +4016,8 @@ function lapSummary(laps) {
     s.stints = order.map(function (k) { var x = lapStats(bySt[k], best); x.stint = bySt[k][0].stint; x.who = bySt[k][0].who || '?'; return x; })
       .sort(function (a, b) { return (a.stint || 0) - (b.stint || 0); });
   });
-  return sessions.reverse();       // najnowsza pierwsza
+  // najnowsza pierwsza – po ostatnim okrążeniu: wyścig, w trakcie którego ktoś jeździł trening, zostaje na górze
+  return sessions.sort(function (a, b) { return b.end - a.end; });
 }
 function sdTxt(x) { return x == null ? '—' : '± ' + x.toFixed(2).replace('.', ',') + ' s'; }
 function whenTxt(t) {
