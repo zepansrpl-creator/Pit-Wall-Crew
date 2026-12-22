@@ -31,7 +31,7 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
 <!-- ============================== POLSKI ============================== -->
 <article data-l="pl">
 <h1>Prywatność</h1>
-<p class="muted">Pit Wall Crew – aplikacja i pit wall. Stan na 27.10.2026.</p>
+<p class="muted">Pit Wall Crew – aplikacja i pit wall. Stan na 22.12.2026.</p>
 
 <section><h2>Kto odpowiada za dane</h2>
 <p>Maciej Szczepaniak (FR Mods). Kontakt: <span class="contact"></span> albo formularz „Zgłoś problem” w aplikacji lub na pit wallu.</p></section>
@@ -56,6 +56,14 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
 </table></div>
 <p>Program nie zapisuje nagrań głosu na dysku i nigdy nie wysyła ich autorowi.</p></section>
 
+<section><h2>Dane z jazdy od testerów (tylko z kodem testera, za osobną zgodą)</h2>
+<p>Program pyta testera raz, czy po każdej jeździe wysyłać autorowi dane do analizy. To dobrowolne: bez zgody nic nie jest zapisywane ani wysyłane, a tester zostaje testerem.</p>
+<ul><li><b>Wysyłane:</b> dane z gry (telemetria auta, pozycje i czasy aut na torze), setup, tekst rozmowy testera z inżynierem i raporty z jazdy.</li>
+<li><b>Nigdy:</b> nagrania głosu, klucze, hasła, kody, adresy e-mail, wiadomości innych osób z zespołu. Nazwiska kierowców, także testera, program zastępuje numerami („Kierowca 2”) jeszcze na jego komputerze.</li>
+<li><b>Po co:</b> lepsze rady do setupu i jazdy oraz szukanie błędów. Autor może analizować dane z pomocą AI (Claude, Anthropic).</li>
+<li><b>Gdzie i jak długo:</b> prywatny schowek autora w Cloudflare, najwyżej 6 miesięcy; dostęp ma tylko autor. Pliki są oznaczone skrótem kodu testera, żeby można było je usunąć.</li>
+<li><b>Wycofanie zgody:</b> w każdej chwili, strona „Pomoc techniczna” → „Dane z jazdy (testerzy)”. Program od razu przestaje zapisywać i wysyłać, usuwa niewysłane dane z komputera i pyta, czy usunąć też wszystko z serwera. Działa także po utracie kodu testera; zamiast tego możesz napisać do autora. Wycofanie nie wpływa na bycie testerem.</li></ul></section>
+
 <section><h2>Raporty awarii (za zgodą)</h2>
 <p>Przy pierwszym uruchomieniu program pyta, czy wysyłać autorowi raporty awarii. Raport zawiera opis błędu, wersję programu, język i dziennik ostatniej sesji (komunikaty inżyniera i to, co rozpoznał z Twojej mowy). Przed wysłaniem program usuwa z niego klucze, hasła, adresy e-mail i nazwę użytkownika Windows. Przy ręcznym zgłoszeniu sam decydujesz, czy dołączyć dziennik. Zgłoszenie głosem („zgłoś błąd: …”) zawiera Twój opis, wersję, grę, tor, sesję, okrążenie, miejsce na torze, prędkość i ostatnie komunikaty inżyniera oraz Twoje ostatnie zdania – bez dziennika. Zgodę zmienisz w każdej chwili w aplikacji: Pomoc → Zgłoś problem.</p></section>
 
@@ -63,13 +71,13 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
 <p>Zgłoszenia i raporty awarii – do 12 miesięcy albo krócej, gdy sprawa zostanie załatwiona. Dane zespołu – dopóki zespół korzysta z programu; zespół może je usunąć, a na prośbę usuwa je autor.</p></section>
 
 <section><h2>Podstawa i Twoje prawa</h2>
-<p>Dane zespołu przetwarzamy, żeby działała usługa, z której korzystasz (art. 6 ust. 1 lit. b RODO); raporty awarii i dziennik – na podstawie Twojej zgody (lit. a); zgłoszenia – w uzasadnionym interesie naprawiania programu (lit. f). Masz prawo dostępu do danych, ich poprawienia, usunięcia, ograniczenia przetwarzania, sprzeciwu, przeniesienia i cofnięcia zgody w każdej chwili. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (lub organu w swoim kraju).</p></section>
+<p>Dane zespołu przetwarzamy, żeby działała usługa, z której korzystasz (art. 6 ust. 1 lit. b RODO); raporty awarii i dziennik oraz dane z jazdy od testerów – na podstawie Twojej zgody (lit. a); zgłoszenia – w uzasadnionym interesie naprawiania programu (lit. f). Masz prawo dostępu do danych, ich poprawienia, usunięcia, ograniczenia przetwarzania, sprzeciwu, przeniesienia i cofnięcia zgody w każdej chwili. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (lub organu w swoim kraju).</p></section>
 </article>
 
 <!-- ============================== ENGLISH ============================== -->
 <article data-l="en">
 <h1>Privacy</h1>
-<p class="muted">Pit Wall Crew – app and pit wall. Last updated 27 Oct 2026.</p>
+<p class="muted">Pit Wall Crew – app and pit wall. Last updated 22 Dec 2026.</p>
 
 <section><h2>Who is responsible</h2>
 <p>Maciej Szczepaniak (FR Mods). Contact: <span class="contact"></span> or the “Report a problem” form in the app or on the pit wall.</p></section>
@@ -94,6 +102,14 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
 </table></div>
 <p>The program does not save voice recordings to disk and never sends them to the author.</p></section>
 
+<section><h2>Driving data from testers (only with a tester code, with separate consent)</h2>
+<p>The program asks a tester once whether to send data to the author for analysis after every session. It's voluntary: without consent nothing is saved or sent, and the tester remains a tester.</p>
+<ul><li><b>Sent:</b> data from the game (car telemetry, car positions and times on track), setup, the text of the tester's conversation with the engineer and driving reports.</li>
+<li><b>Never:</b> voice recordings, keys, passwords, codes, e-mail addresses, messages from other people in the team. The program replaces drivers' names, including the tester's, with numbers (“Driver 2”) while the data is still on the tester's computer.</li>
+<li><b>Why:</b> better setup and driving advice, and finding bugs. The author may analyse the data with the help of AI (Claude, Anthropic).</li>
+<li><b>Where and for how long:</b> the author's private storage on Cloudflare, for up to 6 months; only the author has access. Files are labelled with a hash of the tester code so that they can be deleted.</li>
+<li><b>Withdrawing consent:</b> at any time, “Support” page → “Driving data (testers)”. The program stops saving and sending at once, deletes unsent data from the computer and asks whether to delete everything from the server too. It also works after the tester code is lost; you can write to the author instead. Withdrawing consent doesn't affect being a tester.</li></ul></section>
+
 <section><h2>Crash reports (with consent)</h2>
 <p>On first start the program asks whether to send crash reports to the author. A report contains the error description, program version, language and the log of the last session (the engineer's messages and what it recognised from your speech). Before sending, keys, passwords, e-mail addresses and your Windows user name are removed. When you report a problem yourself, you decide whether to attach the log. A voice report (“report a bug: …”) contains your description, version, game, track, session, lap, spot on track, speed, the engineer's last messages and your last sentences – no log. You can change your consent at any time in the app: Help → Report a problem.</p></section>
 
@@ -101,13 +117,13 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
 <p>Reports and crash reports – up to 12 months, or less once the issue is resolved. Team data – as long as the team uses the program; the team can delete it, and the author deletes it on request.</p></section>
 
 <section><h2>Legal basis and your rights</h2>
-<p>Team data is processed to provide the service you use (Art. 6(1)(b) GDPR); crash reports and logs – based on your consent (Art. 6(1)(a)); problem reports – in the legitimate interest of fixing the program (Art. 6(1)(f)). You have the right to access, correct and delete your data, to restrict processing, to object, to data portability and to withdraw consent at any time. You can also lodge a complaint with the data protection authority in your country.</p></section>
+<p>Team data is processed to provide the service you use (Art. 6(1)(b) GDPR); crash reports, logs and driving data from testers – based on your consent (Art. 6(1)(a)); problem reports – in the legitimate interest of fixing the program (Art. 6(1)(f)). You have the right to access, correct and delete your data, to restrict processing, to object, to data portability and to withdraw consent at any time. You can also lodge a complaint with the data protection authority in your country.</p></section>
 </article>
 
 <!-- ============================== DEUTSCH ============================== -->
 <article data-l="de">
 <h1>Datenschutz</h1>
-<p class="muted">Pit Wall Crew – App und Boxenmauer. Stand: 27.10.2026.</p>
+<p class="muted">Pit Wall Crew – App und Boxenmauer. Stand: 22.12.2026.</p>
 
 <section><h2>Verantwortlicher</h2>
 <p>Maciej Szczepaniak (FR Mods). Kontakt: <span class="contact"></span> oder das Formular „Problem melden“ in der App oder auf der Boxenmauer.</p></section>
@@ -132,6 +148,14 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
 </table></div>
 <p>Das Programm speichert keine Sprachaufnahmen auf der Festplatte und sendet sie nie an den Autor.</p></section>
 
+<section><h2>Fahrdaten von Testern (nur mit Testercode, mit gesonderter Einwilligung)</h2>
+<p>Das Programm fragt den Tester einmal, ob es nach jeder Fahrt Daten zur Analyse an den Autor senden soll. Das ist freiwillig: Ohne Einwilligung wird nichts gespeichert oder gesendet, und der Tester bleibt Tester.</p>
+<ul><li><b>Gesendet:</b> Spieldaten (Fahrzeug-Telemetrie, Positionen und Zeiten der Autos auf der Strecke), Setup, Text des Gesprächs des Testers mit dem Ingenieur und Fahrberichte.</li>
+<li><b>Niemals:</b> Sprachaufnahmen, Schlüssel, Passwörter, Codes, E-Mail-Adressen, Nachrichten anderer Personen aus dem Team. Die Namen der Fahrer, auch den des Testers, ersetzt das Programm noch auf dessen Computer durch Nummern („Fahrer 2“).</li>
+<li><b>Wozu:</b> bessere Tipps zu Setup und Fahren sowie Fehlersuche. Der Autor darf die Daten mit Hilfe von KI (Claude, Anthropic) analysieren.</li>
+<li><b>Wo und wie lange:</b> privater Speicher des Autors bei Cloudflare, höchstens 6 Monate; nur der Autor hat Zugriff. Die Dateien sind mit einem Hash des Testercodes gekennzeichnet, damit man sie löschen kann.</li>
+<li><b>Widerruf der Einwilligung:</b> jederzeit, Seite „Technischer Support“ → „Fahrdaten (Tester)“. Das Programm hört sofort auf zu speichern und zu senden, löscht nicht gesendete Daten vom Computer und fragt, ob auch alles vom Server gelöscht werden soll. Das geht auch nach Verlust des Testercodes; du kannst stattdessen auch dem Autor schreiben. Der Widerruf hat keinen Einfluss darauf, ob du Tester bist.</li></ul></section>
+
 <section><h2>Absturzberichte (mit Zustimmung)</h2>
 <p>Beim ersten Start fragt das Programm, ob Absturzberichte an den Autor gesendet werden sollen. Ein Bericht enthält die Fehlerbeschreibung, Programmversion, Sprache und das Protokoll der letzten Sitzung (Meldungen des Ingenieurs und was er aus deiner Sprache erkannt hat). Vor dem Senden werden Schlüssel, Passwörter, E-Mail-Adressen und dein Windows-Benutzername entfernt. Bei einer eigenen Meldung entscheidest du, ob das Protokoll angehängt wird. Eine Sprachmeldung („Fehler melden: …“) enthält deine Beschreibung, Version, Spiel, Strecke, Session, Runde, Stelle auf der Strecke, Geschwindigkeit, die letzten Meldungen des Ingenieurs und deine letzten Sätze – kein Protokoll. Die Zustimmung änderst du jederzeit in der App: Hilfe → Problem melden.</p></section>
 
@@ -139,13 +163,13 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
 <p>Meldungen und Absturzberichte – bis zu 12 Monate, oder kürzer, sobald das Problem gelöst ist. Teamdaten – solange das Team das Programm nutzt; das Team kann sie löschen, auf Anfrage löscht sie der Autor.</p></section>
 
 <section><h2>Rechtsgrundlage und deine Rechte</h2>
-<p>Teamdaten werden verarbeitet, um den genutzten Dienst bereitzustellen (Art. 6 Abs. 1 lit. b DSGVO); Absturzberichte und Protokolle – auf Grundlage deiner Einwilligung (lit. a); Meldungen – im berechtigten Interesse an der Fehlerbehebung (lit. f). Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch, Datenübertragbarkeit und jederzeitigen Widerruf der Einwilligung. Du kannst dich auch bei der Datenschutzbehörde deines Landes beschweren.</p></section>
+<p>Teamdaten werden verarbeitet, um den genutzten Dienst bereitzustellen (Art. 6 Abs. 1 lit. b DSGVO); Absturzberichte, Protokolle und Fahrdaten der Tester – auf Grundlage deiner Einwilligung (lit. a); Meldungen – im berechtigten Interesse an der Fehlerbehebung (lit. f). Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch, Datenübertragbarkeit und jederzeitigen Widerruf der Einwilligung. Du kannst dich auch bei der Datenschutzbehörde deines Landes beschweren.</p></section>
 </article>
 
 <!-- ============================== FRANÇAIS ============================== -->
 <article data-l="fr">
 <h1>Confidentialité</h1>
-<p class="muted">Pit Wall Crew – application et mur des stands. Mise à jour : 27/10/2026.</p>
+<p class="muted">Pit Wall Crew – application et mur des stands. Mise à jour : 22/12/2026.</p>
 
 <section><h2>Responsable</h2>
 <p>Maciej Szczepaniak (FR Mods). Contact : <span class="contact"></span> ou le formulaire « Signaler un problème » dans l'appli ou sur le mur des stands.</p></section>
@@ -170,6 +194,14 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
 </table></div>
 <p>Le programme n'enregistre pas ta voix sur le disque et ne l'envoie jamais à l'auteur.</p></section>
 
+<section><h2>Données de conduite des testeurs (uniquement avec le code testeur, avec un accord distinct)</h2>
+<p>Le programme demande une fois au testeur s'il doit envoyer à l'auteur des données à analyser après chaque session. C'est facultatif : sans accord, rien n'est enregistré ni envoyé, et le testeur reste testeur.</p>
+<ul><li><b>Envoyé :</b> données du jeu (télémétrie de la voiture, positions et temps des voitures sur la piste), setup, texte de la conversation du testeur avec l'ingénieur et rapports de conduite.</li>
+<li><b>Jamais :</b> enregistrements vocaux, clés, mots de passe, codes, adresses e-mail, messages d'autres personnes de l'équipe. Les noms des pilotes, y compris celui du testeur, sont remplacés par des numéros (« Pilote 2 ») encore sur son ordinateur.</li>
+<li><b>Pourquoi :</b> de meilleurs conseils pour le setup et la conduite, ainsi que la recherche de bugs. L'auteur peut analyser les données avec l'aide d'une IA (Claude, Anthropic).</li>
+<li><b>Où et combien de temps :</b> espace privé de l'auteur chez Cloudflare, 6 mois au maximum ; seul l'auteur y a accès. Les fichiers portent une empreinte (hash) du code testeur, afin de pouvoir les supprimer.</li>
+<li><b>Retrait du consentement :</b> à tout moment, page « Support technique » → « Données de conduite (testeurs) ». Le programme cesse aussitôt d'enregistrer et d'envoyer, supprime de l'ordinateur les données non envoyées et demande s'il faut aussi tout supprimer du serveur. Cela marche aussi après la perte du code testeur ; tu peux aussi écrire à l'auteur. Le retrait n'a aucun effet sur ton statut de testeur.</li></ul></section>
+
 <section><h2>Rapports de plantage (avec accord)</h2>
 <p>Au premier lancement, le programme demande s'il peut envoyer des rapports de plantage à l'auteur. Un rapport contient la description de l'erreur, la version, la langue et le journal de la dernière session (messages de l'ingénieur et ce qu'il a reconnu de ta voix). Avant l'envoi, les clés, mots de passe, adresses e-mail et ton nom d'utilisateur Windows sont supprimés. Quand tu signales un problème toi-même, tu décides de joindre ou non le journal. Un signalement à la voix (« signale un bug : … ») contient ta description, la version, le jeu, la piste, la session, le tour, ta position sur la piste, la vitesse, les derniers messages de l'ingénieur et tes dernières phrases – sans journal. Tu peux changer ton accord à tout moment dans l'appli : Aide → Signaler un problème.</p></section>
 
@@ -177,13 +209,13 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
 <p>Signalements et rapports de plantage – jusqu'à 12 mois, ou moins une fois le problème réglé. Données d'équipe – tant que l'équipe utilise le programme ; l'équipe peut les supprimer, et l'auteur les supprime sur demande.</p></section>
 
 <section><h2>Base légale et tes droits</h2>
-<p>Les données d'équipe sont traitées pour fournir le service que tu utilises (art. 6, par. 1, b du RGPD) ; les rapports de plantage et journaux – sur la base de ton consentement (a) ; les signalements – dans l'intérêt légitime de corriger le programme (f). Tu as le droit d'accès, de rectification, d'effacement, de limitation, d'opposition, de portabilité et de retirer ton consentement à tout moment. Tu peux aussi déposer une plainte auprès de l'autorité de protection des données de ton pays.</p></section>
+<p>Les données d'équipe sont traitées pour fournir le service que tu utilises (art. 6, par. 1, b du RGPD) ; les rapports de plantage, les journaux et les données de conduite des testeurs – sur la base de ton consentement (a) ; les signalements – dans l'intérêt légitime de corriger le programme (f). Tu as le droit d'accès, de rectification, d'effacement, de limitation, d'opposition, de portabilité et de retirer ton consentement à tout moment. Tu peux aussi déposer une plainte auprès de l'autorité de protection des données de ton pays.</p></section>
 </article>
 
 <!-- ============================== ESPAÑOL ============================== -->
 <article data-l="es">
 <h1>Privacidad</h1>
-<p class="muted">Pit Wall Crew – aplicación y pit wall. Actualizado el 6 de noviembre de 2026.</p>
+<p class="muted">Pit Wall Crew – aplicación y pit wall. Actualizado el 22 de diciembre de 2026.</p>
 
 <section><h2>Quién es el responsable</h2>
 <p>Maciej Szczepaniak (FR Mods). Contacto: <span class="contact"></span> o el formulario «Informar de un problema» en la aplicación o en el pit wall.</p></section>
@@ -208,6 +240,14 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
 </table></div>
 <p>El programa no guarda grabaciones de voz en el disco y nunca las envía al autor.</p></section>
 
+<section><h2>Datos de conducción de los testers (solo con código de tester, con consentimiento aparte)</h2>
+<p>El programa pregunta una vez al tester si enviar al autor datos para analizar después de cada sesión. Es voluntario: sin consentimiento no se guarda ni se envía nada, y el tester sigue siendo tester.</p>
+<ul><li><b>Enviado:</b> datos del juego (telemetría del coche, posiciones y tiempos de los coches en pista), setup, texto de la conversación del tester con el ingeniero e informes de conducción.</li>
+<li><b>Nunca:</b> grabaciones de voz, claves, contraseñas, códigos, direcciones de correo ni mensajes de otras personas del equipo. El programa sustituye los nombres de los pilotos, también el del tester, por números («Piloto 2») todavía en su ordenador.</li>
+<li><b>Para qué:</b> mejores consejos de setup y conducción y búsqueda de errores. El autor puede analizar los datos con ayuda de IA (Claude, Anthropic).</li>
+<li><b>Dónde y cuánto tiempo:</b> almacenamiento privado del autor en Cloudflare, como máximo 6 meses; solo el autor tiene acceso. Los archivos llevan un hash del código de tester para poder borrarlos.</li>
+<li><b>Retirar el consentimiento:</b> en cualquier momento, página «Soporte técnico» → «Datos de conducción (testers)». El programa deja al instante de guardar y enviar, borra del ordenador los datos no enviados y pregunta si borrar también todo del servidor. Funciona también tras perder el código de tester; también puedes escribir al autor. Retirarlo no afecta a tu condición de tester.</li></ul></section>
+
 <section><h2>Informes de fallos (con consentimiento)</h2>
 <p>En el primer arranque el programa pregunta si puede enviar informes de fallos al autor. Un informe contiene la descripción del error, la versión del programa, el idioma y el registro de la última sesión (los mensajes del ingeniero y lo que reconoció de tu voz). Antes de enviarlo se eliminan claves, contraseñas, direcciones de correo y tu nombre de usuario de Windows. Cuando informas tú mismo de un problema, decides si adjuntar el registro. Un informe por voz («informa de un error: …») contiene tu descripción, versión, juego, circuito, sesión, vuelta, punto del circuito, velocidad, los últimos mensajes del ingeniero y tus últimas frases – sin registro. Puedes cambiar tu consentimiento en cualquier momento en la aplicación: Ayuda → Informar de un problema.</p></section>
 
@@ -215,13 +255,13 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
 <p>Informes y informes de fallos – hasta 12 meses, o menos una vez resuelto el problema. Datos del equipo – mientras el equipo use el programa; el equipo puede borrarlos y el autor los borra si se le pide.</p></section>
 
 <section><h2>Base legal y tus derechos</h2>
-<p>Los datos del equipo se tratan para prestar el servicio que usas (art. 6.1.b del RGPD); los informes de fallos y registros – con tu consentimiento (art. 6.1.a); los informes de problemas – por el interés legítimo de corregir el programa (art. 6.1.f). Tienes derecho de acceso, rectificación, supresión, limitación del tratamiento, oposición, portabilidad y a retirar tu consentimiento en cualquier momento. También puedes presentar una reclamación ante la autoridad de protección de datos de tu país.</p></section>
+<p>Los datos del equipo se tratan para prestar el servicio que usas (art. 6.1.b del RGPD); los informes de fallos, los registros y los datos de conducción de los testers – con tu consentimiento (art. 6.1.a); los informes de problemas – por el interés legítimo de corregir el programa (art. 6.1.f). Tienes derecho de acceso, rectificación, supresión, limitación del tratamiento, oposición, portabilidad y a retirar tu consentimiento en cualquier momento. También puedes presentar una reclamación ante la autoridad de protección de datos de tu país.</p></section>
 </article>
 
 <!-- ============================== ITALIANO ============================== -->
 <article data-l="it">
 <h1>Privacy</h1>
-<p class="muted">Pit Wall Crew – app e pit wall. Aggiornato al 6 novembre 2026.</p>
+<p class="muted">Pit Wall Crew – app e pit wall. Aggiornato al 22 dicembre 2026.</p>
 
 <section><h2>Chi è il titolare</h2>
 <p>Maciej Szczepaniak (FR Mods). Contatto: <span class="contact"></span> oppure il modulo «Segnala un problema» nell'app o sul pit wall.</p></section>
@@ -246,6 +286,14 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
 </table></div>
 <p>Il programma non salva registrazioni vocali sul disco e non le invia mai all'autore.</p></section>
 
+<section><h2>Dati di guida dei tester (solo con codice tester, con consenso separato)</h2>
+<p>Il programma chiede una volta al tester se inviare all'autore dati da analizzare dopo ogni sessione. È facoltativo: senza consenso non viene salvato né inviato nulla, e il tester resta tester.</p>
+<ul><li><b>Inviati:</b> dati dal gioco (telemetria dell'auto, posizioni e tempi delle auto in pista), assetto, testo della conversazione del tester con l'ingegnere e report di guida.</li>
+<li><b>Mai:</b> registrazioni vocali, chiavi, password, codici, indirizzi e-mail, messaggi di altre persone della squadra. Il programma sostituisce i nomi dei piloti, anche quello del tester, con numeri («Pilota 2») già sul suo computer.</li>
+<li><b>Perché:</b> consigli migliori su assetto e guida e ricerca di errori. L'autore può analizzare i dati con l'aiuto dell'IA (Claude, Anthropic).</li>
+<li><b>Dove e per quanto tempo:</b> archivio privato dell'autore su Cloudflare, al massimo 6 mesi; vi accede solo l'autore. I file sono contrassegnati con un hash del codice tester, così si possono eliminare.</li>
+<li><b>Revoca del consenso:</b> in qualsiasi momento, pagina «Supporto tecnico» → «Dati di guida (tester)». Il programma smette subito di salvare e inviare, elimina dal computer i dati non inviati e chiede se eliminare anche tutto dal server. Funziona anche dopo aver perso il codice tester; in alternativa puoi scrivere all'autore. La revoca non influisce sul tuo ruolo di tester.</li></ul></section>
+
 <section><h2>Rapporti di crash (con consenso)</h2>
 <p>Al primo avvio il programma chiede se può inviare rapporti di crash all'autore. Un rapporto contiene la descrizione dell'errore, la versione del programma, la lingua e il registro dell'ultima sessione (i messaggi dell'ingegnere e ciò che ha riconosciuto della tua voce). Prima dell'invio vengono rimossi chiavi, password, indirizzi e-mail e il tuo nome utente di Windows. Quando segnali tu un problema, decidi tu se allegare il registro. Una segnalazione a voce («segnala un errore: …») contiene la tua descrizione, versione, gioco, circuito, sessione, giro, punto del circuito, velocità, gli ultimi messaggi dell'ingegnere e le tue ultime frasi – senza registro. Puoi cambiare il consenso in qualsiasi momento nell'app: Aiuto → Segnala un problema.</p></section>
 
@@ -253,13 +301,13 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
 <p>Segnalazioni e rapporti di crash – fino a 12 mesi, o meno una volta risolto il problema. Dati della squadra – finché la squadra usa il programma; la squadra può cancellarli e l'autore li cancella su richiesta.</p></section>
 
 <section><h2>Base giuridica e i tuoi diritti</h2>
-<p>I dati della squadra sono trattati per fornire il servizio che usi (art. 6, par. 1, lett. b GDPR); i rapporti di crash e i registri – in base al tuo consenso (lett. a); le segnalazioni – per il legittimo interesse a correggere il programma (lett. f). Hai diritto di accesso, rettifica, cancellazione, limitazione, opposizione, portabilità e di revocare il consenso in qualsiasi momento. Puoi anche presentare reclamo all'autorità per la protezione dei dati del tuo paese.</p></section>
+<p>I dati della squadra sono trattati per fornire il servizio che usi (art. 6, par. 1, lett. b GDPR); i rapporti di crash, i registri e i dati di guida dei tester – in base al tuo consenso (lett. a); le segnalazioni – per il legittimo interesse a correggere il programma (lett. f). Hai diritto di accesso, rettifica, cancellazione, limitazione, opposizione, portabilità e di revocare il consenso in qualsiasi momento. Puoi anche presentare reclamo all'autorità per la protezione dei dati del tuo paese.</p></section>
 </article>
 
 <!-- ============================== DANSK ============================== -->
 <article data-l="da">
 <h1>Privatliv</h1>
-<p class="muted">Pit Wall Crew – app og pit wall. Opdateret 6. november 2026.</p>
+<p class="muted">Pit Wall Crew – app og pit wall. Opdateret 22. december 2026.</p>
 
 <section><h2>Hvem er ansvarlig</h2>
 <p>Maciej Szczepaniak (FR Mods). Kontakt: <span class="contact"></span> eller formularen »Rapportér et problem« i appen eller på pit wall.</p></section>
@@ -284,6 +332,14 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
 </table></div>
 <p>Programmet gemmer ikke stemmeoptagelser på disken og sender dem aldrig til forfatteren.</p></section>
 
+<section><h2>Kørselsdata fra testere (kun med testerkode, med særskilt samtykke)</h2>
+<p>Programmet spørger testeren én gang, om det efter hver kørsel skal sende data til forfatteren til analyse. Det er frivilligt: uden samtykke gemmes og sendes intet, og testeren forbliver tester.</p>
+<ul><li><b>Sendes:</b> data fra spillet (bilens telemetri, bilernes positioner og tider på banen), setup, teksten i testerens samtale med ingeniøren og kørselsrapporter.</li>
+<li><b>Aldrig:</b> stemmeoptagelser, nøgler, adgangskoder, koder, e-mailadresser, beskeder fra andre på holdet. Programmet erstatter kørernes navne, også testerens, med numre (»Kører 2«) allerede på testerens computer.</li>
+<li><b>Hvorfor:</b> bedre råd til setup og kørsel samt fejlfinding. Forfatteren kan analysere data med hjælp fra AI (Claude, Anthropic).</li>
+<li><b>Hvor og hvor længe:</b> forfatterens private lager hos Cloudflare, højst 6 måneder; kun forfatteren har adgang. Filerne er mærket med et hash af testerkoden, så de kan slettes.</li>
+<li><b>Tilbagetrækning af samtykke:</b> når som helst, siden »Teknisk support« → »Kørselsdata (testere)«. Programmet holder straks op med at gemme og sende, sletter usendte data fra computeren og spørger, om alt også skal slettes fra serveren. Det virker også, efter at testerkoden er gået tabt; du kan også skrive til forfatteren. Tilbagetrækningen påvirker ikke, at du er tester.</li></ul></section>
+
 <section><h2>Nedbrudsrapporter (med samtykke)</h2>
 <p>Ved første start spørger programmet, om det må sende nedbrudsrapporter til forfatteren. En rapport indeholder fejlbeskrivelsen, programversionen, sproget og loggen fra den sidste session (ingeniørens beskeder og hvad den genkendte af din tale). Før afsendelse fjernes nøgler, adgangskoder, e-mailadresser og dit Windows-brugernavn. Når du selv rapporterer et problem, bestemmer du, om loggen skal vedhæftes. En stemmerapport (»rapportér en fejl: …«) indeholder din beskrivelse, version, spil, bane, session, omgang, sted på banen, fart, ingeniørens seneste beskeder og dine seneste sætninger – ingen log. Du kan til enhver tid ændre dit samtykke i appen: Hjælp → Rapportér et problem.</p></section>
 
@@ -291,7 +347,7 @@ footer { text-align:center; color:var(--muted); padding:20px 16px 40px; font-siz
 <p>Rapporter og nedbrudsrapporter – op til 12 måneder, eller kortere når problemet er løst. Holddata – så længe holdet bruger programmet; holdet kan slette dem, og forfatteren sletter dem på anmodning.</p></section>
 
 <section><h2>Retsgrundlag og dine rettigheder</h2>
-<p>Holddata behandles for at levere den tjeneste, du bruger (GDPR art. 6, stk. 1, litra b); nedbrudsrapporter og logs – på grundlag af dit samtykke (litra a); problemrapporter – ud fra den legitime interesse i at rette programmet (litra f). Du har ret til indsigt, berigtigelse, sletning, begrænsning af behandling, indsigelse, dataportabilitet og til at trække dit samtykke tilbage når som helst. Du kan også klage til datatilsynet i dit land.</p></section>
+<p>Holddata behandles for at levere den tjeneste, du bruger (GDPR art. 6, stk. 1, litra b); nedbrudsrapporter, logs og kørselsdata fra testere – på grundlag af dit samtykke (litra a); problemrapporter – ud fra den legitime interesse i at rette programmet (litra f). Du har ret til indsigt, berigtigelse, sletning, begrænsning af behandling, indsigelse, dataportabilitet og til at trække dit samtykke tilbage når som helst. Du kan også klage til datatilsynet i dit land.</p></section>
 </article>
 
 <footer>Pit Wall Crew · Maciej Szczepaniak from FR Mods</footer>
