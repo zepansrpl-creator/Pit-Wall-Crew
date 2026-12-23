@@ -1405,7 +1405,8 @@ function carSel() {
 }
 var liveRef = null, liveKey = null;
 
-function now() { return Date.now(); }
+var SKEW = 0;      // zegar serwera minus zegar tego urządzenia (ms) – cały zespół liczy czas tak samo
+function now() { return Date.now() + SKEW; }
 function rnd(n) { var s = ''; var a = new Uint32Array(n); crypto.getRandomValues(a); for (var i = 0; i < n; i++) s += ALPHA[a[i] % ALPHA.length]; return s; }
 function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
 function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
@@ -1443,6 +1444,10 @@ function boot() {
   }
   firebase.initializeApp(FB_CONFIG);
   db = firebase.database();
+  db.ref('.info/serverTimeOffset').on('value', function (s) {
+    var d = Number(s.val()) || 0;
+    VOICE.t0 += d - SKEW; SKEW = d;
+  });
   if (TRYB === 'widz') return startObs(Q.get('obs'));
   if (Q.get('team')) $('l-code').value = Q.get('team');
   if (Q.get('kto')) { KTO = Q.get('kto'); lsSet('kto', KTO); }
@@ -2829,7 +2834,7 @@ function speakNew(list) {
   list.slice().reverse().forEach(function (m) {
     if (VOICE.seen[m.id]) return;
     VOICE.seen[m.id] = 1;
-    if (!VOICE.on || (m.t || 0) < VOICE.t0 || Date.now() - (m.t || 0) > 30000) return;
+    if (!VOICE.on || (m.t || 0) < VOICE.t0 || now() - (m.t || 0) > 30000) return;
     if (m.kind === 'ostrzeżenie' || m.delivered === 'tylko na ścianie') return;
     if (m.voice) say(msgText(m));
     else if (m.kind === 'wiadomość' && m.from !== $('kto').value) say((window.PWC_T ? window.PWC_T('Wiadomość od') : 'Wiadomość od') + ' ' + m.from + ': ' + m.text);
