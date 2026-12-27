@@ -81,6 +81,9 @@
   .top6 .row span:first-child { flex: 0 1 auto; } .top6 .row span:last-child { flex: 0 1 auto; }
   .top6 .row .num { font-size: 13px; }
   .top6 .big { font-size: 38px; white-space: nowrap; }
+  /* długa nazwa klasy („Supercars Gen3 Camaro 2026”) schodzi pod pozycję i zawija się, zamiast wychodzić poza kartę */
+  .top6 #pos { white-space: normal; } #pos .pp { white-space: nowrap; }
+  #pos .pcls { display: inline-block; max-width: 100%; font-size: 18px; line-height: 1.15; color: var(--muted); overflow-wrap: anywhere; }
   .num, .row .num { font-family: var(--mono); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .note { color: var(--muted); font-size: 13px; }
   .advice { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(217,162,39,.08);
@@ -1067,7 +1070,7 @@ function render(v) {
   var gk = !!((S.settings || {}).groqKey);   // AI i rozpoznawanie mowy: Groq (klucz zespołu, zakładka Zespół)
   pill($('st-laptop'), gk ? 'AI: Groq ✓' : 'AI: brak klucza Groq', gk ? 'ok' : 'warn');
 
-  setH($('pos'), st.pos_class ? 'P' + esc(st.pos_class) + ' / ' + esc(st.n_class) + (st.cls ? ' <span style="font-size:18px;color:var(--muted);overflow-wrap:anywhere">' + esc(st.cls) + '</span>' : '') : '—');
+  setH($('pos'), st.pos_class ? '<span class="pp">P' + esc(st.pos_class) + ' / ' + esc(st.n_class) + '</span>' + (st.cls ? ' <span class="pcls">' + esc(st.cls) + '</span>' : '') : '—');
   $('lap').textContent = st.laps_done != null ? String(st.laps_done + 1) : '—';
   var cb = st.class_best || {};
   setH($('laptimes'), tspan(st.last_lap, st.best_lap, cb.lap));
