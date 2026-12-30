@@ -1825,14 +1825,16 @@ function curFeed() {
   return bk;
 }
 
+var liveCb = null;
 function pickFeed() {
   var k = curFeed();
   if (k === liveKey) return draw();
-  if (liveRef) liveRef.off();
+  if (liveRef) liveRef.off('value', liveCb);      // tylko własny nasłuch: samo off() odpina też tabelę aut z tego samego miejsca
   liveKey = k; S.live = null;
   if (!k) return draw();
   liveRef = T('live/' + k);
-  liveRef.on('value', function (s) { S.live = s.val(); draw(); try { pitMeas(); } catch (e) {} });
+  liveCb = function (s) { S.live = s.val(); draw(); try { pitMeas(); } catch (e) {} };
+  liveRef.on('value', liveCb);
 }
 
 function feedLabel(k, f) {
@@ -1878,11 +1880,14 @@ function carsDraw() {
   if (TRYB === 'widz') return;
   var keys = carsKeys();
   if (keys.length < 2) keys = [];
-  Object.keys(CARS).forEach(function (k) { if (keys.indexOf(k) < 0) { CARS[k].ref.off(); delete CARS[k]; } });
+  Object.keys(CARS).forEach(function (k) { if (keys.indexOf(k) < 0) { CARS[k].ref.off('value', CARS[k].cb); delete CARS[k]; } });
   keys.forEach(function (k) {
     if (CARS[k]) return;
     var c = CARS[k] = { ref: T('live/' + k), val: null };
-    c.ref.on('value', function (s) { c.val = s.val(); carsDraw(); });
+    // własna funkcja do odpięcia: samo off() wyłączało też główny podgląd, gdy obok wyścigu gasł trening sprzed minuty,
+    // i cały wyścig stał na „Okr. 1” (30.12.2026)
+    c.cb = function (s) { c.val = s.val(); carsDraw(); };
+    c.ref.on('value', c.cb);
   });
   var rows = keys.filter(function (k) { return CARS[k].val && CARS[k].val.state; }).map(function (k) {
     return { key: k, f: S.feeds[k] || {}, st: CARS[k].val.state };
