@@ -14,7 +14,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" integrity="sha384-TnlRYaR4JYz/lpaGuaiU61PjNberSA4vjLjtF+oRC/IkohkJqnWxw5EmDSOt1vA1" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js" integrity="sha384-1/m+A1jVWbD3yiK3/vtFvm1+LjK1WLpSoDY+Kaxppwn/yP9BVSgdHTNQVOjrzUO5" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous"></script>
-<script src="i18n.js?v=b8ba8699"></script>
+<script src="i18n.js?v=aea1ba10"></script>
 <script src="i18n_core.js?v=f7332401"></script>
 <style>
   :root {
@@ -1227,7 +1227,7 @@ function render(v) {
   document.body.classList.toggle('no-ve', st.ve_game === false);     // Assetto Corsa: bez energii wirtualnej
   $('ve').textContent = st.ve_per_lap != null ? n1(st.ve_per_lap) + '% / okr.' + (t.ve_per_lap ? ' (plan ' + n1(t.ve_per_lap) + '%)' : '') : '—';
   $('fuel').textContent = st.fuel_per_lap != null ? unitF1(st.fuel_per_lap) + ' / okr.' + (t.fuel_per_lap ? ' (plan ' + unitF1(t.fuel_per_lap) + ')' : '') : '—';
-  $('plan').textContent = st.plan_text || (t.service ? 'Plan zespołu: ' + t.service : '—');
+  $('plan').textContent = st.plan_text || (t.service ? TR('Plan zespołu:') + ' ' + TR(t.service) : '—');
   $('pitest').textContent = st.pit_estimate_game ? n1(st.pit_estimate_game) + ' s' : '—';
   $('brakes').textContent = st.brakes_left ? st.brakes_left.join(' / ') + ' %' : '—';
   $('brakes').style.color = st.brakes_left && Math.min.apply(null, st.brakes_left) < 30 ? 'var(--bad)' : '';
@@ -1261,7 +1261,7 @@ function render(v) {
       var dv = r.ve - mine.ve;
       if (Math.abs(dv) >= 1) veTxt += ' <span class="note">(' + (dv > 0 ? '+' : '−') + Math.round(Math.abs(dv)) + ')</span>';
     }
-    var ty = r.tyres ? (r.tyres.n ? '~' + esc(r.tyres.n) + ' (pitstop ' + esc(r.tyres.stop) + ')' : 'bez zmiany (pitstop ' + esc(r.tyres.stop) + ')') : '—';
+    var ty = r.tyres ? (r.tyres.n ? TH('~' + r.tyres.n + ' (pitstop ' + r.tyres.stop + ')') : TH('bez zmiany (pitstop ' + r.tyres.stop + ')')) : '—';
     if (r.comp) ty = '<b>' + esc(r.comp) + '</b>' + (ty === '—' ? '' : ' ' + ty);     // mieszanka (LMU, Assetto Corsa)
     // wiek opon: okrążenia od pewnej zmiany (albo startu); „~” – od postoju, gdy nie wiemy, czy zmieniał opony
     if (r.tyre_age && r.tyre_age.laps != null)
@@ -1271,7 +1271,7 @@ function render(v) {
     var sec = r.sec || [], bs = r.bsec || [];
     var secs = [0, 1, 2].map(function (i) { return '<td class="hide-sm">' + (sec[i] ? tspan(sec[i], bs[i], cb['s' + (i + 1)], secTxt) : '—') + '</td>'; }).join('');
     var row = '<tr class="' + (r.me ? 'cur' : '') + (r.leader ? ' leader' : '') + '"><td>P' + esc(r.pos) + '</td><td title="' + esc(tip) + '">' + esc(r.name) + (r.leader ? '<span class="ldr">' + TH('LIDER') + '</span>' : '') +
-           (who.length > 1 ? ' <span class="note">(' + who.length + ' kier.)</span>' : '') + '</td><td>' + gap +
+           (who.length > 1 ? ' <span class="note">' + TH('(' + who.length + ' kier.)') + '</span>' : '') + '</td><td>' + gap +
            '</td><td class="hide-sm">' + (r.last ? tspan(r.last, r.best, cb.lap) : '—') + '</td>' + secs + '<td>' + pace + '</td><td class="hide-sm">' + catchTxt +
            '</td><td>' + veTxt + '</td><td>' + pit + '</td><td class="hide-sm">' + esc(r.stops || 0) +
            '</td><td>' + ty + '</td></tr>';
@@ -1301,7 +1301,7 @@ function render(v) {
     var c = st.tyre_carcass ? st.tyre_carcass[i] : null, pr = st.tyre_press ? st.tyre_press[i] : null;
     return '<span class="note"><b class="tc" style="--h:' + tempColor(avg, opt) + '">' + unitT(avg) + '</b> ' + zones +
            '<br>' + (c != null ? 'karkas <span class="tc" style="--h:' + tempColor(c, opt) + '">' + unitT(c) + '</span>' : '') +
-           (pr ? ', ' + unitP(pr / 100) : '') + (TRNG ? ', ' + TH('dobra') + ' ' + unitTn(TRNG[0]) + '–' + unitT(TRNG[1]) : opt ? ', optimum ' + unitT(opt) : '') + '</span>';
+           (pr ? ', ' + unitP(pr / 100) : '') + (TRNG ? ', ' + TH('dobra') + ' ' + unitTn(TRNG[0]) + '–' + unitT(TRNG[1]) : opt ? ', ' + TH('optimum') + ' ' + unitT(opt) : '') + '</span>';
   }
   var names = ['LP', 'PP', 'LT', 'PT'], html = '';
   for (var i = 0; i < 4; i++) {
@@ -1361,7 +1361,7 @@ function render(v) {
       fs.final + ' okr.) po ' + fs.rows[0].need_end + ' okr.';
   }
 
-  $('src').textContent = '(' + (v.zrodlo || '') + (v.raceEnd ? ', meta ok. ' + v.raceEnd : '') + ')';
+  $('src').textContent = '(' + TR(v.zrodlo || '') + (v.raceEnd ? ', ' + TR('meta ok. ' + v.raceEnd) : '') + ')';
   setDrift($('drift'), st.plan_drift);
   setH($('grafik'), grafikRows(v.grafik) || (v.noPlan
     ? '<tr><td colspan="7" class="note">Na dziś nie ma wyścigu w „Grafik i plan”. Gdy kierowca wyjedzie w wyścigu, grafik i strategia ułożą się same – z długości wyścigu i liczby opon odczytanych z gry.</td></tr>'
@@ -1370,7 +1370,7 @@ function render(v) {
   setH($('msgs'), (v.msgs || []).map(function (m) {
     var d = new Date(m.t);
     var hh = (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes();
-    return '<div class="msg"><small>' + hh + ' · ' + esc(m.from) + ' · <span>' + esc(m.kind) + '</span>' + (m.delivered ? ' · <span>' + esc(m.delivered === 'tylko na ścianie' ? 'tylko w Crew Panelu' : m.delivered) + '</span>' : '') + '</small><br>' + esc(msgText(m)) + '</div>';
+    return '<div class="msg"><small>' + hh + ' · ' + (m.from === 'inżynier' ? TH(m.from) : esc(m.from)) + ' · <span>' + esc(m.kind) + '</span>' + (m.delivered ? ' · <span>' + esc(m.delivered === 'tylko na ścianie' ? 'tylko w Crew Panelu' : m.delivered) + '</span>' : '') + '</small><br>' + esc(msgText(m)) + '</div>';
   }).join('') || '<p class="note">Brak wiadomości.</p>');
 
   var sel = $('kto');
@@ -1979,7 +1979,7 @@ function drawObs() {
     var last = live && live._t ? new Date(live._t) : null;
     render({ ok: true, widz: true, live: null, age: null, feeds: [], grafik: [], zrodlo: '', raceEnd: '', msgs: [] });
     mapData(null);
-    pill($('st-live'), 'brak wyścigu na żywo' + (last ? ' · ostatnio ' + last.toLocaleDateString('pl-PL') + ' ' +
+    pill($('st-live'), TR('brak wyścigu na żywo') + (last ? ' · ' + TR('ostatnio') + ' ' + last.toLocaleDateString('pl-PL') + ' ' +
          last.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }) : ''), 'warn');
     return;
   }
@@ -2183,7 +2183,7 @@ function sendWith(kind, silent) {
   var p = kind === 'notatka'
     ? T('memory').push({ t: now(), when: stamp(), who: who(), track: '', car: '', text: txt.slice(0, 300) })
     : teamMessage(who(), txt, kind, silent);
-  p.catch(function (e) { alert('Nie wysłano: ' + authErr(e)); $('txt').value = txt; });
+  p.catch(function (e) { alert(TR('Nie wysłano:') + ' ' + TR(authErr(e))); $('txt').value = txt; });
 }
 $('send').onclick = function () { sendWith('wiadomość'); };
 $('ask').onclick = function () { sendWith('pytanie', false); };
@@ -2222,7 +2222,7 @@ function setDrift(el, pd) { var h = driftHtml(pd); setH(el, h); if (el) el.style
 var G2_ALL = false;
 function drawGrafik2(g) {     // grafik auta wybranego w „Grafik i plan”
   setDrift($('drift2'), ((S.live || {}).state || {}).plan_drift);
-  $('src2').textContent = '(' + (g.source || 'brak') + (g.raceEnd ? ', meta ok. ' + g.raceEnd : '') + (g.t ? ', przeliczony ' + hhmm(g.t) : '') + ')';
+  $('src2').textContent = '(' + TR(g.source || 'brak') + (g.raceEnd ? ', ' + TR('meta ok. ' + g.raceEnd) : '') + (g.t ? ', ' + TR('przeliczony ' + hhmm(g.t)) : '') + ')';
   var rows = g.rows || [], ci = rows.map(function (r) { return !!r.current; }).indexOf(true), shown = rows;
   if (!G2_ALL && rows.length > 7) {            // 2 przed i 2 po obecnym stincie (albo pierwsze 5)
     var a = ci < 0 ? 0 : Math.max(0, Math.min(ci - 2, rows.length - 5));
@@ -3048,7 +3048,7 @@ function editDrivers(rows) {
       if (!topic) return alert('Najpierw kliknij „Zapisz kierowców” – temat utworzy się sam.');
       // każdy test osobno (numer i godzina): można wysyłać dowolnie wiele razy
       var nr = (+b.dataset.nr || 0) + 1; b.dataset.nr = nr; b.disabled = true; b.textContent = 'Wysyłam…';
-      fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: topic, title: 'Pit Wall Crew – test ' + nr, message: 'Działa! Tak przyjdzie powiadomienie przed zmianą, ' + (name || 'kierowco') + '. (' + hhmm(now()) + ')', tags: ['checkered_flag'] }) })
+      fetch('https://ntfy.sh/', { method: 'POST', body: JSON.stringify({ topic: topic, title: 'Pit Wall Crew – test ' + nr, message: TR('Działa! Tak przyjdzie powiadomienie przed zmianą, ' + (name || 'kierowco') + '.') + ' (' + hhmm(now()) + ')', tags: ['checkered_flag'] }) })
         .then(function (r) { b.textContent = r.ok ? 'Wysłano ✓' : 'Błąd'; }).catch(function () { b.textContent = 'Błąd'; })
         .then(function () { setTimeout(function () { b.disabled = false; b.textContent = 'Test'; }, 2500); });
     };
@@ -5026,7 +5026,7 @@ $('b-fb').onclick = function () {
       if (FB_CONFIG && FB_CONFIG.updateUrl) fetch(FB_CONFIG.updateUrl.replace(/\/$/, '') + '/report', { method: 'POST',
         body: JSON.stringify({ kind: kind, text: rec.text.slice(0, 400), lang: rec.lang.slice(0, 2), from: 'Crew Panel' }) }).catch(function () {});
     } catch (e) {}
-  }).catch(function (e) { $('fb-st').textContent = 'Nie udało się wysłać: ' + (e && e.message || e); })
+  }).catch(function (e) { $('fb-st').textContent = TR('Nie udało się wysłać:') + ' ' + (e && e.message || e); })
     .then(function () { $('b-fb').disabled = false; });
 };
 
